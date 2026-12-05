@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Dr.Slon Toolkit
  * Plugin URI: https://github.com/A-Krivoshen/dr-slon-toolkit
- * Description: Модульный плагин WordPress для задач клиентских сайтов.
- * Version: 0.15.0
+ * Description: Modular toolkit for client WordPress sites.
+ * Version: 0.16.0
  * Author: Dr.Slon
  * Author URI: https://krivoshein.site
  * Text Domain: dr-slon-toolkit
  * Domain Path: /languages
  * Requires at least: 6.6
+ * Tested up to: 7.1
  * Requires PHP: 8.1
  * Update URI: https://github.com/A-Krivoshen/dr-slon-toolkit
  * License: GPLv2 or later
@@ -21,9 +22,13 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-const DSTK_VERSION = '0.15.0';
+const DSTK_VERSION = '0.16.0';
 const DSTK_PLUGIN_FILE = __FILE__;
 const DSTK_PLUGIN_DIR = __DIR__ . '/';
+
+if (! defined('DSTK_DISTRIBUTION')) {
+    define('DSTK_DISTRIBUTION', 'github');
+}
 
 /**
  * Register class loading for the plugin.
@@ -64,9 +69,11 @@ if (! is_readable(DSTK_PLUGIN_DIR . 'src/Core/Plugin.php')) {
             }
 
             echo '<div class="notice notice-error"><p>';
-            echo esc_html__(
-                'Не удалось запустить Dr.Slon Toolkit: повреждена установка. Скачайте ZIP из GitHub Releases (не Code → Download ZIP) и установите заново.',
-                'dr-slon-toolkit'
+            $reinstall_from_wordpress_org = defined('DSTK_DISTRIBUTION') && DSTK_DISTRIBUTION === 'wordpress.org';
+            echo esc_html(
+                $reinstall_from_wordpress_org
+                    ? __('Dr.Slon Toolkit could not start: the installation is damaged. Reinstall the plugin from WordPress.org.', 'dr-slon-toolkit')
+                    : __('Dr.Slon Toolkit could not start: the installation is damaged. Download the ZIP from GitHub Releases (not Code → Download ZIP) and install it again.', 'dr-slon-toolkit')
             );
             echo '</p></div>';
         }

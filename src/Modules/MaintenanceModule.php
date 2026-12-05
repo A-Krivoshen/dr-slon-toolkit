@@ -11,13 +11,49 @@ use WP_Error;
 
 final class MaintenanceModule implements ModuleInterface
 {
-    public const DEFAULT_HEADING = 'Сайт на реконструкции';
-    public const DEFAULT_MESSAGE = 'Страница временно закрыта. Скоро здесь снова будет сайт.';
+    public const DEFAULT_HEADING = 'Site under reconstruction';
+    public const DEFAULT_MESSAGE = 'This page is temporarily closed. The site will be back soon.';
+    public const LEGACY_HEADING = 'Сайт на реконструкции';
+    public const LEGACY_MESSAGE = 'Страница временно закрыта. Скоро здесь снова будет сайт.';
     public const CREDIT_URL = 'https://krivoshein.site';
-    public const CREDIT_LABEL = 'Плагин разработан ИП Кривошеин';
+    public const CREDIT_LABEL = 'Plugin developed by IE Krivoshein';
     public const ROBOTS = 'noindex, nofollow, noarchive';
     public const RETRY_AFTER = 86400;
     public const PREVIEW_ACTION = 'dstk_maintenance_preview';
+
+    public static function present_heading(string $value): string
+    {
+        return self::is_stock_heading($value)
+            ? __('Site under reconstruction', 'dr-slon-toolkit')
+            : $value;
+    }
+
+    public static function present_message(string $value): string
+    {
+        return self::is_stock_message($value)
+            ? __('This page is temporarily closed. The site will be back soon.', 'dr-slon-toolkit')
+            : $value;
+    }
+
+    public static function is_stock_heading(string $value): bool
+    {
+        return self::is_stock_value($value, self::DEFAULT_HEADING, self::LEGACY_HEADING);
+    }
+
+    public static function is_stock_message(string $value): bool
+    {
+        return self::is_stock_value($value, self::DEFAULT_MESSAGE, self::LEGACY_MESSAGE);
+    }
+
+    private static function is_stock_value(string $value, string $english, string $legacy): bool
+    {
+        $value = trim($value);
+
+        return $value === ''
+            || $value === $english
+            || $value === $legacy
+            || $value === __($english, 'dr-slon-toolkit');
+    }
 
     public function register(): void
     {
@@ -138,7 +174,7 @@ final class MaintenanceModule implements ModuleInterface
 
         return new WP_Error(
             'dstk_maintenance',
-            __('Сайт на реконструкции.', 'dr-slon-toolkit'),
+            __('The site is under reconstruction.', 'dr-slon-toolkit'),
             ['status' => 503]
         );
     }
@@ -152,9 +188,9 @@ final class MaintenanceModule implements ModuleInterface
         $settings_url = admin_url('admin.php?page=dr-slon-toolkit');
 
         echo '<div class="notice notice-warning"><p>';
-        echo esc_html__('Сайт закрыт для посетителей: заглушка «На реконструкции», ответ 503 и запрет индексации. Администратор по-прежнему видит сайт и страницу входа.', 'dr-slon-toolkit');
+        echo esc_html__('The site is closed to visitors: they see a holding page, a 503 response, and a noindex tag. An administrator still sees the site and the login page.', 'dr-slon-toolkit');
         echo ' <a href="' . esc_url($settings_url) . '">';
-        echo esc_html__('Открыть настройки', 'dr-slon-toolkit');
+        echo esc_html__('Open settings', 'dr-slon-toolkit');
         echo '</a></p></div>';
     }
 
@@ -162,15 +198,16 @@ final class MaintenanceModule implements ModuleInterface
     {
         $settings = Settings::all();
         $maintenance = isset($settings['maintenance']) && is_array($settings['maintenance']) ? $settings['maintenance'] : [];
-        $heading = isset($maintenance['heading']) ? (string) $maintenance['heading'] : self::DEFAULT_HEADING;
-        $message = isset($maintenance['message']) ? (string) $maintenance['message'] : self::DEFAULT_MESSAGE;
+        $heading = self::present_heading(isset($maintenance['heading']) ? (string) $maintenance['heading'] : '');
+        $message = self::present_message(isset($maintenance['message']) ? (string) $maintenance['message'] : '');
 
         return Screen::markup(
-            get_bloginfo('name'),
+            (string) get_bloginfo('name'),
             $heading,
             $message,
-            get_bloginfo('language'),
-            DSTK_VERSION
+            (string) get_bloginfo('language'),
+            DSTK_VERSION,
+            ! empty($maintenance['show_credit'])
         );
     }
 

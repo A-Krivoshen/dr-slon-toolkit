@@ -134,8 +134,8 @@ final class HideLoginModule implements ModuleInterface
         status_header(404);
         nocache_headers();
         wp_die(
-            esc_html__('Страница не найдена.', 'dr-slon-toolkit'),
-            esc_html__('Страница не найдена', 'dr-slon-toolkit'),
+            esc_html__('Page not found.', 'dr-slon-toolkit'),
+            esc_html__('Page not found', 'dr-slon-toolkit'),
             ['response' => 404]
         );
     }
@@ -272,7 +272,7 @@ final class HideLoginModule implements ModuleInterface
         }
 
         echo '<div class="notice notice-error"><p>';
-        echo esc_html__('Скрытый вход временно отключён: выбранный slug конфликтует с существующим маршрутом или материалом. Измените slug в настройках Dr.Slon Toolkit.', 'dr-slon-toolkit');
+        echo esc_html__('Hidden login is temporarily off: the chosen slug conflicts with an existing route or piece of content. Change the slug in the Dr.Slon Toolkit settings.', 'dr-slon-toolkit');
         echo '</p></div>';
     }
 

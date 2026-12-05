@@ -118,7 +118,7 @@ final class SitemapModule implements ModuleInterface
         }
 
         echo '<div class="notice notice-warning"><p>';
-        echo esc_html__('Sitemap Dr.Slon Toolkit не активируется при активном The SEO Framework, чтобы избежать дублирования карт сайта.', 'dr-slon-toolkit');
+        echo esc_html__('The Dr.Slon Toolkit sitemap stays inactive while The SEO Framework is active, so the site does not publish two sitemaps.', 'dr-slon-toolkit');
         echo '</p></div>';
     }
 

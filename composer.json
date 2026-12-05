@@ -19,6 +19,7 @@
   },
   "scripts": {
     "build-release": "bash tools/build-release.sh",
+    "build-wporg": "bash tools/build-wporg.sh",
     "check": [
       "@lint",
       "@cs",

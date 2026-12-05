@@ -89,7 +89,7 @@ final class GitHubReleaseUpdater
         $version = $release['version'] ?? $this->current_version;
         $notes = isset($release['notes']) && is_string($release['notes'])
             ? $release['notes']
-            : __('Информация о выпуске временно недоступна.', 'dr-slon-toolkit');
+            : __('Release information is temporarily unavailable.', 'dr-slon-toolkit');
 
         return (object) [
             'name'          => 'Dr.Slon Toolkit',
@@ -103,7 +103,7 @@ final class GitHubReleaseUpdater
             'last_updated'  => $release['published_at'] ?? '',
             'download_link' => $release['package_url'] ?? '',
             'sections'      => [
-                'description' => esc_html__('Модульный набор инструментов для обслуживания WordPress-сайтов.', 'dr-slon-toolkit'),
+                'description' => esc_html__('Modular toolkit for maintaining WordPress sites.', 'dr-slon-toolkit'),
                 'changelog'   => wpautop(esc_html($notes)),
             ],
         ];
@@ -122,13 +122,13 @@ final class GitHubReleaseUpdater
         }
 
         if (! is_string($package)) {
-            return new \WP_Error('dstk_update_package', __('Не удалось определить пакет обновления Dr.Slon Toolkit.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_package', __('Could not identify the Dr.Slon Toolkit update package.', 'dr-slon-toolkit'));
         }
 
         $release = $this->offered_release();
 
         if ($release === null || ! hash_equals($release['package_url'], $package)) {
-            return new \WP_Error('dstk_update_package', __('Пакет обновления Dr.Slon Toolkit не соответствует сохранённому предложению обновления.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_package', __('The Dr.Slon Toolkit update package does not match the saved update offer.', 'dr-slon-toolkit'));
         }
 
         $downloaded_here = false;
@@ -143,7 +143,7 @@ final class GitHubReleaseUpdater
         } elseif (is_string($reply)) {
             $file = $reply;
         } else {
-            return new \WP_Error('dstk_update_file', __('Не удалось определить локальный файл обновления Dr.Slon Toolkit.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_file', __('Could not identify the local Dr.Slon Toolkit update file.', 'dr-slon-toolkit'));
         }
 
         if (is_wp_error($file)) {
@@ -151,7 +151,7 @@ final class GitHubReleaseUpdater
         }
 
         if (! is_string($file)) {
-            return new \WP_Error('dstk_update_file', __('Не удалось определить локальный файл обновления Dr.Slon Toolkit.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_file', __('Could not identify the local Dr.Slon Toolkit update file.', 'dr-slon-toolkit'));
         }
 
         clearstatcache(true, $file);
@@ -164,14 +164,14 @@ final class GitHubReleaseUpdater
             || $size !== $release['asset_size']
         ) {
             $this->delete_downloaded_file($file, $downloaded_here);
-            return new \WP_Error('dstk_update_size', __('Размер пакета обновления Dr.Slon Toolkit не совпал.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_size', __('The Dr.Slon Toolkit update package size did not match.', 'dr-slon-toolkit'));
         }
 
         $digest = hash_file('sha256', $file);
 
         if (! is_string($digest) || ! hash_equals($release['sha256'], $digest)) {
             $this->delete_downloaded_file($file, $downloaded_here);
-            return new \WP_Error('dstk_update_digest', __('Контрольная сумма обновления Dr.Slon Toolkit не совпала.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_digest', __('The Dr.Slon Toolkit update checksum did not match.', 'dr-slon-toolkit'));
         }
 
         return $file;
@@ -188,13 +188,13 @@ final class GitHubReleaseUpdater
         $release = $this->offered_release();
 
         if ($release === null) {
-            return new \WP_Error('dstk_update_offer', __('Не удалось проверить сохранённое предложение обновления Dr.Slon Toolkit.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_offer', __('Could not verify the saved Dr.Slon Toolkit update offer.', 'dr-slon-toolkit'));
         }
 
         $filesystem = $this->filesystem();
 
         if ($filesystem === null) {
-            return new \WP_Error('dstk_update_filesystem', __('Не удалось подключить файловую систему WordPress для проверки обновления.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_filesystem', __('Could not connect the WordPress filesystem to verify the update.', 'dr-slon-toolkit'));
         }
 
         $root = untrailingslashit($source);
@@ -211,14 +211,14 @@ final class GitHubReleaseUpdater
             || ! $filesystem->is_file($readme_file)
             || ! $filesystem->is_file($plugin_class)
         ) {
-            return new \WP_Error('dstk_update_structure', __('Архив обновления Dr.Slon Toolkit имеет неверную структуру.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_structure', __('The Dr.Slon Toolkit update archive has an invalid structure.', 'dr-slon-toolkit'));
         }
 
         $contents = $filesystem->get_contents($main_file);
         $readme = $filesystem->get_contents($readme_file);
 
         if (! is_string($contents) || ! is_string($readme)) {
-            return new \WP_Error('dstk_update_header', __('Не удалось прочитать метаданные обновления Dr.Slon Toolkit.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_header', __('Could not read the Dr.Slon Toolkit update metadata.', 'dr-slon-toolkit'));
         }
 
         preg_match('/^[ \t]*\* Version:\s*([^\r\n]+)/m', $contents, $version_match);
@@ -232,7 +232,7 @@ final class GitHubReleaseUpdater
             || trim((string) ($stable_match[1] ?? '')) !== $release['version']
             || trim((string) ($uri_match[1] ?? '')) !== self::UPDATE_URI
         ) {
-            return new \WP_Error('dstk_update_header', __('Версия или Update URI в архиве обновления не прошли проверку.', 'dr-slon-toolkit'));
+            return new \WP_Error('dstk_update_header', __('The version or Update URI in the update archive failed verification.', 'dr-slon-toolkit'));
         }
 
         return $source;

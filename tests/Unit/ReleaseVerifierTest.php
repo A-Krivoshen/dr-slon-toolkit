@@ -137,6 +137,35 @@ final class ReleaseVerifierTest extends TestCase
         \dstk_verify_release_archive($archive, self::VERSION);
     }
 
+    public function test_wordpress_org_archive_rejects_the_github_updater(): void
+    {
+        $archive = $this->create_archive(
+            [
+                'dr-slon-toolkit.php' => $this->wporg_main_file(),
+            ],
+            [
+                'src/Integrations/GitHubReleaseUpdater.php',
+                'src/Integrations/RegisterGitHubUpdater.php',
+            ],
+            'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
+        );
+
+        \dstk_verify_release_archive($archive, self::VERSION, 'wordpress.org');
+        self::addToAssertionCount(1);
+
+        $with_updater = $this->create_archive(
+            [
+                'dr-slon-toolkit.php' => $this->wporg_main_file() . "\nclass GitHubReleaseUpdater {}\n",
+            ],
+            [],
+            'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
+        );
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('must not include');
+        \dstk_verify_release_archive($with_updater, self::VERSION, 'wordpress.org');
+    }
+
     public function test_oversized_build_archive_is_rejected_before_opening(): void
     {
         $archive_path = $this->archive_path();
@@ -153,8 +182,9 @@ final class ReleaseVerifierTest extends TestCase
 
     /**
      * @param array<string,string> $overrides
+     * @param list<string> $omit
      */
-    private function create_archive(array $overrides = []): string
+    private function create_archive(array $overrides = [], array $omit = [], string $filename = ''): string
     {
         $files = array_replace(
             [
@@ -166,13 +196,23 @@ final class ReleaseVerifierTest extends TestCase
                 'readme.txt' => "=== Dr.Slon Toolkit ===\nStable tag: " . self::VERSION . "\n",
                 'src/Core/Plugin.php' => '<?php',
                 'src/Integrations/GitHubReleaseUpdater.php' => '<?php',
+                'src/Integrations/RegisterGitHubUpdater.php' => '<?php',
+                'languages/dr-slon-toolkit-ru_RU.po' => 'msgid ""' . "\n" . 'msgstr ""' . "\n",
+                'languages/dr-slon-toolkit-ru_RU.mo' => 'mo',
                 'uninstall.php' => '<?php',
                 'vendor/autoload.php' => '<?php',
             ],
             $overrides
         );
+
+        foreach ($omit as $file) {
+            unset($files[$file]);
+        }
+
         $archive = new \ZipArchive();
-        $archive_path = $this->archive_path();
+        $archive_path = $filename !== ''
+            ? $this->temporary_directory . '/' . $filename
+            : $this->archive_path();
         self::assertTrue($archive->open($archive_path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE));
         self::assertTrue($archive->addEmptyDir('dr-slon-toolkit'));
 
@@ -193,5 +233,10 @@ final class ReleaseVerifierTest extends TestCase
     private function main_file(string $constant_version): string
     {
         return "<?php\n/**\n * Version: " . self::VERSION . "\n * Update URI: https://github.com/A-Krivoshen/dr-slon-toolkit\n */\nconst DSTK_VERSION = '" . $constant_version . "';\n";
+    }
+
+    private function wporg_main_file(): string
+    {
+        return "<?php\n/**\n * Version: " . self::VERSION . "\n */\nconst DSTK_VERSION = '" . self::VERSION . "';\nif (! defined('DSTK_DISTRIBUTION')) {\n    define('DSTK_DISTRIBUTION', 'wordpress.org');\n}\n";
     }
 }

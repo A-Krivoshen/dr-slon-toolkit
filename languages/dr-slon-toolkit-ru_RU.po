@@ -1,0 +1,911 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dr.Slon Toolkit 0.16.0\n"
+"Report-Msgid-Bugs-To: https://krivoshein.site\n"
+"POT-Creation-Date: 2026-12-05 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"Last-Translator: Dr.Slon\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: dr-slon-toolkit\n"
+
+msgid "The SEO Framework is active: the Dr.Slon Toolkit sitemap does not duplicate the TSF sitemap, and IndexNow and AI Agents honor noindex and an external canonical."
+msgstr "Обнаружен The SEO Framework: Sitemap Dr.Slon Toolkit не дублирует карту TSF, а IndexNow и AI Agents учитывают noindex и внешний canonical."
+
+msgid "The SEO Framework is installed, but its API is not ready yet: IndexNow, Sitemap, and AI Agents stay in fail-open mode until TSF loads."
+msgstr "The SEO Framework установлен, но API ещё не готов: IndexNow, Sitemap и AI Agents работают в fail-open режиме до загрузки TSF."
+
+msgid "Release information is temporarily unavailable."
+msgstr "Информация о выпуске временно недоступна."
+
+msgid "Modular toolkit for maintaining WordPress sites."
+msgstr "Модульный набор инструментов для обслуживания WordPress-сайтов."
+
+msgid "Could not identify the Dr.Slon Toolkit update package."
+msgstr "Не удалось определить пакет обновления Dr.Slon Toolkit."
+
+msgid "The Dr.Slon Toolkit update package does not match the saved update offer."
+msgstr "Пакет обновления Dr.Slon Toolkit не соответствует сохранённому предложению обновления."
+
+msgid "Could not identify the local Dr.Slon Toolkit update file."
+msgstr "Не удалось определить локальный файл обновления Dr.Slon Toolkit."
+
+msgid "The Dr.Slon Toolkit update package size did not match."
+msgstr "Размер пакета обновления Dr.Slon Toolkit не совпал."
+
+msgid "The Dr.Slon Toolkit update checksum did not match."
+msgstr "Контрольная сумма обновления Dr.Slon Toolkit не совпала."
+
+msgid "Could not verify the saved Dr.Slon Toolkit update offer."
+msgstr "Не удалось проверить сохранённое предложение обновления Dr.Slon Toolkit."
+
+msgid "Could not connect the WordPress filesystem to verify the update."
+msgstr "Не удалось подключить файловую систему WordPress для проверки обновления."
+
+msgid "The Dr.Slon Toolkit update archive has an invalid structure."
+msgstr "Архив обновления Dr.Slon Toolkit имеет неверную структуру."
+
+msgid "Could not read the Dr.Slon Toolkit update metadata."
+msgstr "Не удалось прочитать метаданные обновления Dr.Slon Toolkit."
+
+msgid "The version or Update URI in the update archive failed verification."
+msgstr "Версия или Update URI в архиве обновления не прошли проверку."
+
+msgid "IndexNow does not submit URLs while maintenance mode is on."
+msgstr "IndexNow не отправляет адреса, пока включена реконструкция."
+
+msgid "Enter a valid URL of the current site."
+msgstr "Укажите корректный URL текущего сайта."
+
+msgid "The IndexNow queue is temporarily busy. Save the entry again."
+msgstr "Очередь IndexNow временно занята. Повторите сохранение записи."
+
+msgid "The IndexNow queue is full. The URL was not added."
+msgstr "Очередь IndexNow заполнена. URL не был добавлен."
+
+msgid "A damaged entry was removed from the IndexNow queue."
+msgstr "Поврежденная запись удалена из очереди IndexNow."
+
+msgid "An invalid entry was removed from the IndexNow queue."
+msgstr "Некорректная запись удалена из очереди IndexNow."
+
+msgid "The IndexNow URL does not belong to the current site."
+msgstr "URL IndexNow не принадлежит текущему сайту."
+
+msgid "The IndexNow key is not set."
+msgstr "Ключ IndexNow не задан."
+
+msgid "This URL was submitted recently, so the repeat was skipped."
+msgstr "URL уже недавно отправлялся, повтор пропущен."
+
+msgid "IndexNow submission error: %s"
+msgstr "Ошибка отправки IndexNow: %s"
+
+msgid "IndexNow returned status %d."
+msgstr "IndexNow вернул код %d."
+
+msgid "The URL was submitted to IndexNow."
+msgstr "URL успешно отправлен в IndexNow."
+
+msgid "Could not reschedule the IndexNow task."
+msgstr "Не удалось перенести задачу IndexNow."
+
+msgid "Could not schedule the IndexNow task."
+msgstr "Не удалось запланировать задачу IndexNow."
+
+msgid "Page not found."
+msgstr "Страница не найдена."
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid "Hidden login is temporarily off: the chosen slug conflicts with an existing route or piece of content. Change the slug in the Dr.Slon Toolkit settings."
+msgstr "Скрытый вход временно отключён: выбранный slug конфликтует с существующим маршрутом или материалом. Измените slug в настройках Dr.Slon Toolkit."
+
+msgid "Too many failed login attempts. Wait %d minutes."
+msgstr "Слишком много неудачных попыток входа. Подождите %d мин."
+
+msgid "Confirm that you are not a robot."
+msgstr "Подтвердите, что вы не робот."
+
+msgid "Google reCAPTCHA is on, but it is not working: enter the site key and the secret key."
+msgstr "Google reCAPTCHA включена, но не работает: укажите ключ сайта и секретный ключ."
+
+msgid "Yandex SmartCaptcha is on, but it is not working: enter the client key and the server key."
+msgstr "Yandex SmartCaptcha включена, но не работает: укажите клиентский и серверный ключи."
+
+msgid "Comments are disabled on this site."
+msgstr "Комментарии отключены на этом сайте."
+
+msgid "Comments are disabled"
+msgstr "Комментарии отключены"
+
+msgid "REST API access is limited by the site settings."
+msgstr "Доступ к REST API ограничен настройками сайта."
+
+msgid "The Dr.Slon Toolkit sitemap stays inactive while The SEO Framework is active, so the site does not publish two sitemaps."
+msgstr "Sitemap Dr.Slon Toolkit не активируется при активном The SEO Framework, чтобы избежать дублирования карт сайта."
+
+msgid "Site under reconstruction"
+msgstr "Сайт на реконструкции"
+
+msgid "This page is temporarily closed. The site will be back soon."
+msgstr "Страница временно закрыта. Скоро здесь снова будет сайт."
+
+msgid "The site is under reconstruction."
+msgstr "Сайт на реконструкции."
+
+msgid "The site is closed to visitors: they see a holding page, a 503 response, and a noindex tag. An administrator still sees the site and the login page."
+msgstr "Сайт закрыт для посетителей: заглушка «На реконструкции», ответ 503 и запрет индексации. Администратор по-прежнему видит сайт и страницу входа."
+
+msgid "Open settings"
+msgstr "Открыть настройки"
+
+msgid "Dr.Slon Toolkit"
+msgstr ""
+
+msgid "Dr.Slon Toolkit settings"
+msgstr "Настройки Dr.Slon Toolkit"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Dr.Slon Toolkit help"
+msgstr "Помощь Dr.Slon Toolkit"
+
+msgid "Help"
+msgstr "Помощь"
+
+msgid "Module switches"
+msgstr "Переключатели модулей"
+
+msgid "Enable modules"
+msgstr "Включить модули"
+
+msgid "Maintenance settings"
+msgstr "Параметры реконструкции"
+
+msgid "Holding page text"
+msgstr "Текст заглушки"
+
+msgid "Cleanup settings"
+msgstr "Параметры очистки"
+
+msgid "Cleanup options"
+msgstr "Настройки очистки"
+
+msgid "Hidden login settings"
+msgstr "Параметры скрытого входа"
+
+msgid "Login page slug"
+msgstr "Slug страницы входа"
+
+msgid "REST API Control settings"
+msgstr "Параметры REST API Control"
+
+msgid "REST API options"
+msgstr "Настройки REST API"
+
+msgid "IndexNow settings"
+msgstr "Параметры IndexNow"
+
+msgid "IndexNow options"
+msgstr "Настройки IndexNow"
+
+msgid "Sitemap settings"
+msgstr "Параметры Sitemap"
+
+msgid "Sitemap options"
+msgstr "Настройки Sitemap"
+
+msgid "Update Controls settings"
+msgstr "Параметры Update Controls"
+
+msgid "Update options"
+msgstr "Настройки обновлений"
+
+msgid "Captcha on the login form"
+msgstr "Капча на форме входа"
+
+msgid "Captcha keys"
+msgstr "Ключи капчи"
+
+msgid "Login Attempts settings"
+msgstr "Параметры Login Attempts"
+
+msgid "Login lockout"
+msgstr "Блокировка входа"
+
+msgid "Redirect Manager settings"
+msgstr "Параметры Redirect Manager"
+
+msgid "Redirect rules"
+msgstr "Правила редиректов"
+
+msgid "The hidden login slug is reserved or contains characters that are not allowed. The safe value “login” was saved."
+msgstr "Slug скрытого входа зарезервирован или содержит недопустимые символы. Сохранено безопасное значение «login»."
+
+msgid "Skipped redirect rules: %d. An empty target, a loop to itself, a reserved path, or a repeated source is not saved."
+msgstr "Пропущено правил редиректа: %d. Пустая цель, петля на себя, служебный путь или повтор источника не сохраняются."
+
+msgid "URL transliteration"
+msgstr "Транслитерация URL"
+
+msgid "Titles in Cyrillic become Latin slugs. Below you can convert links that are already published."
+msgstr "Русские заголовки становятся латинскими slug. Ниже можно перевести уже опубликованные ссылки."
+
+msgid "Disable comments"
+msgstr "Отключение комментариев"
+
+msgid "Closes comments and removes the related interface items."
+msgstr "Закрывает комментарии и убирает связанные пункты интерфейса."
+
+msgid "WordPress cleanup"
+msgstr "Очистка WordPress"
+
+msgid "Removes the selected emoji, embeds, XML-RPC, and extra head tags."
+msgstr "Убирает выбранные emoji, embed, XML-RPC и служебные теги head."
+
+msgid "Hidden login"
+msgstr "Скрытый вход"
+
+msgid "Moves the login form to its own URL. Read the help page before you turn this on."
+msgstr "Переносит форму входа на собственный URL. Перед включением прочитайте помощь."
+
+msgid "REST API Control"
+msgstr "Управление REST API"
+
+msgid "Limits the REST API and keeps the editor system routes."
+msgstr "Ограничивает REST API, сохраняя системные маршруты редактора."
+
+msgid "IndexNow"
+msgstr ""
+
+msgid "Tells search engines about public URL changes without blocking the save."
+msgstr "Асинхронно сообщает поисковым системам об изменениях публичных URL."
+
+msgid "XML Sitemap"
+msgstr "XML-карта сайта"
+
+msgid "Builds a sitemap when The SEO Framework is not doing that job."
+msgstr "Создаёт карту сайта, если эту задачу не выполняет The SEO Framework."
+
+msgid "Update Controls"
+msgstr "Управление обновлениями"
+
+msgid "Sets the automatic update policy without undoing WordPress security decisions."
+msgstr "Управляет политикой автообновлений, не отменяя защитные решения WordPress."
+
+msgid "AI Agents"
+msgstr ""
+
+msgid "Serves llms.txt, ai.txt, and instructions for AI agents without files on disk."
+msgstr "Отдаёт llms.txt, ai.txt и инструкции для ИИ-агентов без файлов на диске."
+
+msgid "Login captcha"
+msgstr "Капча на входе"
+
+msgid "One provider on the login form: Yandex SmartCaptcha or Google reCAPTCHA v2."
+msgstr "Один провайдер на форме входа: Яндекс SmartCaptcha или Google reCAPTCHA v2."
+
+msgid "Login Attempts"
+msgstr "Попытки входа"
+
+msgid "Blocks an IP after a series of wrong passwords."
+msgstr "Блокирует IP после серии неверных паролей."
+
+msgid "Redirect Manager"
+msgstr "Менеджер редиректов"
+
+msgid "A list of 301/302 redirects: from, to, and drag to reorder."
+msgstr "301/302 списком: откуда, куда и порядок перетаскиванием."
+
+msgid "Maintenance"
+msgstr "Реконструкция"
+
+msgid "Closes the site with a holding page: a 503 response and noindex. An administrator still sees the site."
+msgstr "Закрывает сайт заглушкой: ответ 503 и noindex. Администратор видит сайт."
+
+msgid "Enabled"
+msgstr "Включён"
+
+msgid "Off"
+msgstr "Выключен"
+
+msgid "Managing updates requires permission to update WordPress core."
+msgstr "Для управления обновлениями требуется право обновлять ядро WordPress."
+
+msgid "While this module is on, guests see a holding page instead of the site. The response is 503 with a noindex tag, so a search engine does not index the temporary page. robots.txt stays open: the crawler should see the 503. An administrator browses the site as usual, and login and wp-admin stay open. The editor in the admin can still save entries. IndexNow does not submit URLs during this time. If pages are cached, clear the cache after you turn the module off."
+msgstr "Пока модуль включён, гости видят заглушку вместо сайта. Ответ 503 и метка noindex, чтобы поисковик не забирал временную страницу в индекс. robots.txt не закрывается: краулер должен увидеть именно 503. Администратор смотрит сайт как обычно, вход и wp-admin остаются открытыми. Редактор в админке продолжает сохранять записи. IndexNow в это время адреса не отправляет. Если страницы кешируются, после выключения сбросьте кеш."
+
+msgid "Heading"
+msgstr "Заголовок"
+
+msgid "Page text"
+msgstr "Текст на странице"
+
+msgid "Show a link to the developer on the holding page"
+msgstr "Показывать ссылку на разработчика на заглушке"
+
+msgid "Preview the holding page"
+msgstr "Посмотреть заглушку"
+
+msgid "Turn the module on and save the settings. A preview link will appear here after that."
+msgstr "Включите модуль и сохраните настройки. После этого здесь появится ссылка на просмотр заглушки."
+
+msgid "These options work only while the Cleanup module is on."
+msgstr "Эти параметры работают только при включённом модуле «Очистка»."
+
+msgid "Disable emoji scripts and styles"
+msgstr "Отключить скрипты и стили emoji"
+
+msgid "Disable the wp-embed script on the site"
+msgstr "Отключить скрипт wp-embed на сайте"
+
+msgid "Disable XML-RPC"
+msgstr "Отключить XML-RPC"
+
+msgid "Remove the selected tags from the head"
+msgstr "Удалять выбранные теги в блоке head"
+
+msgid "Hidden login hides direct access to wp-login.php for logged-out visitors."
+msgstr "Модуль «Скрытый вход» скрывает прямой доступ к wp-login.php для неавторизованных пользователей."
+
+msgid "After you change the slug, click Save Changes: the rewrite rules update automatically."
+msgstr "После изменения slug нажмите «Сохранить изменения»: правила маршрутизации обновятся автоматически."
+
+msgid "Emergency switch: add the constant KRV_DSTK_DISABLE_HIDE_LOGIN = true to wp-config.php."
+msgstr "Аварийное отключение: добавьте в wp-config.php константу KRV_DSTK_DISABLE_HIDE_LOGIN = true."
+
+msgid "Example: my-login. The login address becomes /my-login/."
+msgstr "Пример: my-login. Итоговый адрес входа: /my-login/."
+
+msgid "Limiting the REST API can affect the editor and integrations. Start with a mild mode and check the site after each change."
+msgstr "Ограничение REST API может повлиять на редактор и интеграции. Начните с мягкого режима и проверяйте сайт после изменений."
+
+msgid "REST API mode"
+msgstr "Режим REST API"
+
+msgid "Allow everyone"
+msgstr "Разрешить всем"
+
+msgid "Logged-in users only"
+msgstr "Только авторизованным"
+
+msgid "Limited mode by allow list"
+msgstr "Ограниченный режим по whitelist"
+
+msgid "Route allow list (exact paths)"
+msgstr "Whitelist маршрутов (точные пути)"
+
+msgid "One route per line. Example: /wp/v2/posts"
+msgstr "По одному маршруту в строке. Пример: /wp/v2/posts"
+
+msgid "Namespace allow list"
+msgstr "Allow list пространств имён"
+
+msgid "One namespace per line. Example: wp/v2"
+msgstr "По одному namespace в строке. Пример: wp/v2"
+
+msgid "Trusted capability that bypasses the limits"
+msgstr "Доверенная capability для обхода ограничений"
+
+msgid "Users with this capability bypass the allow list. Editor routes (posts, pages, media) are available only to logged-in users."
+msgstr "Пользователи с этой capability обходят whitelist. Маршруты редактора (posts/pages/media) доступны только авторизованным."
+
+msgid "Extra editor routes (logged-in users only)"
+msgstr "Дополнительные маршруты редактора (только для авторизованных)"
+
+msgid "Only oEmbed and the API root stay public. Allow-list routes below are explicit public access. This field extends the editor allow list and still requires a login."
+msgstr "Публично остаются только oembed и корень API. Whitelist-маршруты ниже — явный публичный доступ. Это поле расширяет allowlist редактора (нужен вход)."
+
+msgid "IndexNow sends URLs to search engines after you publish or update. Set a key and try it on a test entry."
+msgstr "IndexNow отправляет URL в поисковые системы после публикации/обновления. Укажите ключ и проверьте работу на тестовой записи."
+
+msgid "IndexNow key"
+msgstr "Ключ IndexNow"
+
+msgid "Latin letters, digits, and hyphens are allowed. If the key is empty, nothing is sent."
+msgstr "Разрешены латиница, цифры и дефис. Если ключ пустой, отправка не выполняется."
+
+msgid "IndexNow endpoint"
+msgstr "Endpoint IndexNow"
+
+msgid "IndexNow (generic)"
+msgstr "IndexNow (универсальный)"
+
+msgid "Post types for automatic submission"
+msgstr "Типы записей для автоотправки"
+
+msgid "The key file will be available at:"
+msgstr "Проверочный ключ-файл будет доступен по адресу:"
+
+msgid "The sitemap is served only when the module is on and the switch below is on. While The SEO Framework is active, Dr.Slon Toolkit stays out of the way so the site does not publish a duplicate sitemap."
+msgstr "MVP Sitemap отдаётся только при включённом модуле и отдельном флаге ниже. При активном The SEO Framework runtime Dr.Slon Toolkit отключается для защиты от дублей."
+
+msgid "Serve the XML sitemap"
+msgstr "Включить runtime XML Sitemap"
+
+msgid "Post types in the sitemap"
+msgstr "Типы записей в sitemap"
+
+msgid "Taxonomies in the sitemap"
+msgstr "Таксономии в sitemap"
+
+msgid "Entries that are not published, and entries with a password, are left out. The dstk_sitemap_is_noindex filter can exclude noindex entries. Routes: /sitemap.xml, /sitemap-pt-{post_type}.xml, /sitemap-tax-{taxonomy}.xml."
+msgstr "Исключаются записи со статусом не publish и записи с паролем. Для noindex доступен фильтр dstk_sitemap_is_noindex. Маршруты MVP: /sitemap.xml, /sitemap-pt-{post_type}.xml, /sitemap-tax-{taxonomy}.xml."
+
+msgid "The module controls automatic updates through native WordPress filters. Turning updates off completely raises the security risk."
+msgstr "Модуль управляет автообновлениями через нативные фильтры WordPress. Полное отключение обновлений повышает риски безопасности."
+
+msgid "Changing these options requires permission to update WordPress core."
+msgstr "Для изменения этих параметров требуется право обновлять ядро WordPress."
+
+msgid "WordPress core updates"
+msgstr "Обновления ядра WordPress"
+
+msgid "All automatic updates (major and minor)"
+msgstr "Все автообновления (major + minor)"
+
+msgid "Minor only (recommended)"
+msgstr "Только minor (рекомендуется)"
+
+msgid "Turn off automatic core updates completely"
+msgstr "Полностью отключить автообновления ядра"
+
+msgid "Enable automatic plugin updates"
+msgstr "Включить автообновления плагинов"
+
+msgid "Enable automatic theme updates"
+msgstr "Включить автообновления тем"
+
+msgid "Enable automatic translation updates"
+msgstr "Включить автообновления переводов"
+
+msgid "Email notices about automatic updates"
+msgstr "Включить e-mail уведомления об автообновлениях"
+
+msgid "Warning: turning automatic updates off completely can increase the security risk. Use that mode only if you already update by hand. Minor mode blocks major and development updates. A legacy “security” value is treated as minor."
+msgstr "Внимание: полное отключение автообновлений может увеличить риски безопасности. Используйте этот режим только при наличии собственного процесса ручных обновлений. Режим minor блокирует major и dev; legacy-значение «security» автоматически приводится к minor."
+
+msgid "The login form shows one widget: Yandex SmartCaptcha or the Google reCAPTCHA v2 “I’m not a robot” checkbox. The hidden login URL is covered too. Password reset and XML-RPC are not covered."
+msgstr "На форме входа один виджет: Яндекс SmartCaptcha или Google reCAPTCHA v2, галочка «Я не робот». Скрытый URL входа тоже закрыт. Восстановление пароля и XML-RPC капча не закрывает."
+
+msgid "The Google script loads from google.com. If that network cannot reach Google, there is no token and the login form will not let anyone in. Keep Yandex for those sites."
+msgstr "Скрипт Google грузится с google.com. Если с сети администратора Google не открывается, токена не будет и форма входа не пустит. Для таких сайтов оставьте Яндекс."
+
+msgid "If a token was sent and the captcha service did not answer, login is not blocked. Without a token, a correct password does not get through."
+msgstr "Если токен отправлен, а сервис капчи не ответил, вход не блокируется. Без токена верный пароль не проходит."
+
+msgid "Provider"
+msgstr "Провайдер"
+
+msgid "Yandex SmartCaptcha"
+msgstr ""
+
+msgid "Google reCAPTCHA v2"
+msgstr ""
+
+msgid "Widget language"
+msgstr "Язык виджета"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Yandex client key"
+msgstr "Клиентский ключ Яндекса"
+
+msgid "Yandex server key"
+msgstr "Серверный ключ Яндекса"
+
+msgid "The key is saved. Leave the field empty to keep it."
+msgstr "Ключ сохранён. Оставьте поле пустым, чтобы не менять его."
+
+msgid "Paste the server key from the Yandex Cloud console."
+msgstr "Вставьте серверный ключ из консоли Yandex Cloud."
+
+msgid "Google site key"
+msgstr "Ключ сайта Google"
+
+msgid "A checkbox key, the former reCAPTCHA v2. A score key (v3) does not work here."
+msgstr "Ключ типа checkbox, бывшая reCAPTCHA v2. Score-ключ (v3) сюда не подходит."
+
+msgid "Google secret key"
+msgstr "Секретный ключ Google"
+
+msgid "Paste the secret key from the same checkbox pair."
+msgstr "Вставьте секретный ключ той же пары checkbox."
+
+msgid "The counter is per IP. The store keeps a hash, not the raw address. After a lockout, login from that IP is rejected until the timer ends. Addresses on the allow list are not counted and are not blocked."
+msgstr "Счётчик ведётся по IP (в хранилище кладётся хеш, не сырой адрес). После блокировки вход с этого IP отклоняется до истечения таймера. Адреса из белого списка не считаются и не блокируются."
+
+msgid "Failed attempts before lockout"
+msgstr "Неудачных попыток до блокировки"
+
+msgid "Counting window, minutes"
+msgstr "Окно подсчёта, минут"
+
+msgid "Lockout length, minutes"
+msgstr "Длительность блокировки, минут"
+
+msgid "IP allow list"
+msgstr "Белый список IP"
+
+msgid "One IPv4 or IPv6 address per line. These addresses are not counted."
+msgstr "По одному IPv4 или IPv6 в строке. Эти адреса не попадают в счётчик."
+
+msgid "Addresses locked out now: %d. Clear them with the button under the settings form."
+msgstr "Сейчас заблокировано адресов: %d. Сброс — кнопкой под формой настроек."
+
+msgid "Each rule is two addresses and a status code. The top row matches first: drag it by the handle or use the up and down arrows."
+msgstr "Каждое правило — два адреса и код. Верхняя строка срабатывает первой: перетащите её за ручку или стрелками вверх и вниз."
+
+msgid "From"
+msgstr "Откуда"
+
+msgid "To"
+msgstr "Куда"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "On"
+msgstr "Вкл"
+
+msgid "Add a rule"
+msgstr "Добавить правило"
+
+msgid "In the list:"
+msgstr "В списке:"
+
+msgid "of 100."
+msgstr "из 100."
+
+msgid "An exact path is compared without case and without the query string. In From, * and ? turn the value into a pattern: one asterisk takes the rest of the URI. A disabled rule stays in the list and does not match. wp-admin, login, and REST are not intercepted."
+msgstr "Точный путь сравнивается без регистра и без query. В поле «Откуда» символы * и ? включают шаблон: одна звёздочка забирает хвост всего URI. Выключенное правило остаётся в списке, но не срабатывает. wp-admin, вход и REST не перехватываются."
+
+msgid "Add a batch"
+msgstr "Добавить пачкой"
+
+msgid "Lines are appended to the list when you save. Format: /old -> /new or /old -> /new | 302. A comment starts with #."
+msgstr "Строки допишутся к списку при сохранении. Формат: /старый -> /новый или /старый -> /новый | 302. Комментарий начинается с #."
+
+msgid "Drag the rule. The up and down arrows change the order."
+msgstr "Перетащить правило. Стрелки вверх и вниз меняют порядок."
+
+msgid "Rule enabled"
+msgstr "Правило включено"
+
+msgid "Delete rule"
+msgstr "Удалить правило"
+
+msgid "You do not have permission to perform this action."
+msgstr "Недостаточно прав для выполнения действия."
+
+msgid "Clear login lockouts"
+msgstr "Сброс блокировок входа"
+
+msgid "Clear all IP lockouts"
+msgstr "Снять все блокировки IP"
+
+msgid "Redirect check"
+msgstr "Проверка редиректа"
+
+msgid "This checks rules that are already saved. Save the list first, then check a path."
+msgstr "Смотрит уже сохранённые правила. Сначала сохраните список, потом проверьте путь."
+
+msgid "Check an address"
+msgstr "Проверить адрес"
+
+msgid "%1$s → %2$s, code %3$d."
+msgstr "%1$s → %2$s, код %3$d."
+
+msgid "The rule %1$s → %2$s is off, so there is no redirect."
+msgstr "Правило %1$s → %2$s выключено, поэтому редиректа нет."
+
+msgid "The saved rules do not redirect this address."
+msgstr "Сохранённые правила этот адрес не перенаправляют."
+
+msgid "This address is not intercepted: it is a reserved path or an invalid line."
+msgstr "Этот адрес не перехватывается: служебный путь или некорректная строка."
+
+msgid "Enter a path, for example /old-page/ or /?client=42."
+msgstr "Введите путь, например /staryj/ или /?client=42."
+
+msgid "Send a URL by hand"
+msgstr "Ручная отправка URL"
+
+msgid "Submit the URL to IndexNow"
+msgstr "Отправить URL в IndexNow"
+
+msgid "The IndexNow module is off."
+msgstr "Модуль IndexNow отключён."
+
+msgid "Could not submit the URL."
+msgstr "Не удалось отправить URL."
+
+msgid "Site configuration"
+msgstr "Конфигурация сайта"
+
+msgid "Tools and rules"
+msgstr "Инструменты и правила"
+
+msgid "Open help"
+msgstr "Открыть помощь"
+
+msgid "Changes apply as soon as you save."
+msgstr "Изменения применяются сразу после сохранения."
+
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+msgid "Quick start"
+msgstr "Быстрый старт"
+
+msgid "A careful setup"
+msgstr "Настройка без риска"
+
+msgid "Turn on one module at a time and save the settings."
+msgstr "Включайте по одному модулю и сохраняйте настройки."
+
+msgid "Check the public page, the editor, and login in a separate private window."
+msgstr "Проверяйте публичную страницу, редактор и вход в отдельном приватном окне."
+
+msgid "Back up the site before you limit the REST API or change the login URL."
+msgstr "Перед ограничением REST API или сменой URL входа сделайте резервную копию."
+
+msgid "New slugs and file names are transliterated immediately. Cyrillic URLs that are already published can be converted with the button on the settings page, with a 301 from the old address."
+msgstr "Новые slug и имена файлов транслитерируются сразу. Уже опубликованные кириллические URL можно перевести кнопкой на странице настроек — со 301 со старых адресов."
+
+msgid "The module closes the public site with a holding page. Guests, feeds, and anonymous REST get a 503 and noindex. An administrator sees the site, and the login page and wp-admin keep working. While the module is on, a warning stays on every admin screen."
+msgstr "Модуль закрывает публичный сайт заглушкой. Гости, ленты и анонимный REST получают 503 и noindex. Администратор видит сайт, страница входа и wp-admin работают. Пока модуль включён, на каждой странице админки висит предупреждение."
+
+msgid "After you turn it on, check login, logout, and password reset in a private window. Reset Password and Recovery Mode intentionally keep the native WordPress endpoint."
+msgstr "После включения проверьте вход, выход и восстановление пароля в приватном окне. Reset Password и Recovery Mode намеренно используют нативный endpoint WordPress."
+
+msgid "Emergency switch in wp-config.php:"
+msgstr "Аварийное отключение в wp-config.php:"
+
+msgid "IndexNow and TSF"
+msgstr "IndexNow и TSF"
+
+msgid "Automatic notices run through WP-Cron and do not delay saving an entry. While The SEO Framework is active, a URL with noindex or a different canonical is not sent."
+msgstr "Автоматические уведомления выполняются через WP-Cron и не задерживают сохранение записи. При активном The SEO Framework URL с noindex или отличающимся canonical не отправляется."
+
+msgid "In the queue:"
+msgstr "В очереди:"
+
+msgid "The sitemap supports pagination, HTTP caching, and subdirectories. If The SEO Framework is detected, the toolkit sitemap turns off and does not duplicate the SEO plugin."
+msgstr "Карта поддерживает пагинацию, HTTP-кеширование и подкаталоги. Если обнаружен The SEO Framework, Sitemap Toolkit отключается и не дублирует SEO-плагин."
+
+msgid "In allow-list mode, public REST content (posts, pages, media) is closed to guests. The editor works after login. Check Gutenberg and your integrations first."
+msgstr "В режиме whitelist публичный контент REST (posts/pages/media) закрыт для гостей; редактор работает после входа. Сначала проверьте Gutenberg и интеграции."
+
+msgid "The module serves UTF-8 documents at /ai.txt, /llms.txt, /llms-full.txt, and /agents.md. The pulse feed at /feed/ai-pulse.md is off by default. If another plugin already claimed llms.txt, the last registered rule wins. After you turn this on, flush the permalinks."
+msgstr "Модуль отдаёт UTF-8 документы /ai.txt, /llms.txt, /llms-full.txt и /agents.md. Pulse-лента /feed/ai-pulse.md выключена по умолчанию. Если другой плагин уже занял llms.txt, побеждает последнее зарегистрированное правило — после включения сбросьте постоянные ссылки."
+
+msgid "One widget on the login form, including the hidden slug: Yandex SmartCaptcha or the Google reCAPTCHA v2 checkbox. The widget fits the wp-login width. If the service did not answer a token that was already sent, login is not blocked. Without a token, a correct password does not get through. XML-RPC and password reset are not covered by the captcha."
+msgstr "Один виджет на форме входа, в том числе на скрытом slug: Яндекс SmartCaptcha или Google reCAPTCHA v2 (галочка). Виджет вписан в ширину wp-login. Если сервис не ответил на уже отправленный токен, вход не блокируется. Без токена верный пароль не проходит. XML-RPC и восстановление пароля капчей не закрываются."
+
+msgid "After a series of wrong passwords, the IP is locked for the time you set. A hash of the address is stored. You can clear lockouts with the button on the settings page."
+msgstr "После серии неверных паролей IP блокируется на заданное время. Хранится хеш адреса. Снять блокировки можно кнопкой на странице настроек."
+
+msgid "A list of two fields: from and to. Row order is the priority, and you can drag it. A rule can be turned off without deleting it. Under the list you can check a saved address. It does not touch wp-admin, login, or REST."
+msgstr "Список из двух полей: откуда и куда. Порядок строк — приоритет, его можно перетащить. Правило можно выключить, не удаляя. Под списком есть проверка сохранённого адреса. Не трогает wp-admin, вход и REST."
+
+msgid "Updates from GitHub"
+msgstr "Обновления из GitHub"
+
+msgid "WordPress checks the official GitHub Release and installs only the ready ZIP asset (dr-slon-toolkit-x.y.z.zip). Source archives from the Code button are not used. The checksum and package structure are checked before files are replaced."
+msgstr "WordPress проверяет официальный GitHub Release и устанавливает только готовый ZIP-asset (dr-slon-toolkit-x.y.z.zip). Source archives с кнопки Code не используются. Контрольная сумма и структура пакета проверяются до замены файлов."
+
+msgid "Moving up from 0.8.2 takes one manual install. Later releases show up in the standard WordPress updates screen."
+msgstr "Переход с версии 0.8.2 потребует одной ручной установки. Следующие выпуски появляются в стандартном разделе обновлений WordPress."
+
+msgid "WordPress operations toolkit"
+msgstr "Инструменты для обслуживания WordPress"
+
+msgid "Practical tools for maintaining, indexing, and protecting client sites."
+msgstr "Практические инструменты для обслуживания, индексации и защиты клиентских сайтов."
+
+msgid "Plugin status"
+msgstr "Состояние плагина"
+
+msgid "modules on"
+msgstr "модулей активно"
+
+msgid "WordPress.org"
+msgstr ""
+
+msgid "GitHub Releases"
+msgstr "Релизы GitHub"
+
+msgid "compatibility on"
+msgstr "совместимость активна"
+
+msgid "not detected"
+msgstr "не обнаружен"
+
+msgid "Dr.Slon Toolkit sections"
+msgstr "Разделы Dr.Slon Toolkit"
+
+msgid "Existing Cyrillic URLs"
+msgstr "Существующие кириллические URL"
+
+msgid "The module transliterates only new slugs by itself. This button walks posts, pages, and categories that existed before the plugin was turned on, and makes Latin permalinks."
+msgstr "Модуль сам переводит только новые slug. Эта кнопка проходит записи, страницы и рубрики, которые появились до включения плагина, и делает латинские постоянные ссылки."
+
+msgid "The Transliteration module is off right now: new items can get Cyrillic URLs again. Turn it on if you want that closed for good."
+msgstr "Сейчас модуль «Транслитерация» выключен: новые материалы снова могут получить кириллические URL. Включите его, если хотите закрыть тему полностью."
+
+msgid "No Cyrillic slugs are left. New titles stay in Latin while the module is on."
+msgstr "Кириллических slug не осталось. Новые заголовки будут латиницей, пока модуль включён."
+
+msgid "Redirects saved from old addresses: %d."
+msgstr "Сохранено редиректов со старых адресов: %d."
+
+msgid "To convert in this batch: %d."
+msgstr "К переводу в этой порции: %d."
+
+msgid "There is more. After this batch, run the conversion again."
+msgstr "Есть ещё — после этой порции запустите перевод снова."
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "Will become"
+msgstr "Станет"
+
+msgid "The table shows the first entries. This batch has %d more."
+msgstr "В таблице первые записи, в порции ещё %d."
+
+msgid "Add a 301 from the old addresses to the new ones"
+msgstr "Поставить 301 со старых адресов на новые"
+
+msgid "I understand that the permalinks will change"
+msgstr "Понимаю, что постоянные ссылки изменятся"
+
+msgid "Convert existing URLs"
+msgstr "Перевести существующие URL"
+
+msgid "Check the confirmation before you change permalinks."
+msgstr "Отметьте подтверждение, прежде чем менять постоянные ссылки."
+
+msgid "No Cyrillic slugs were found, so there is nothing to convert."
+msgstr "Кириллических slug не найдено — переводить нечего."
+
+msgid "Slugs converted: %1$d. Redirects added: %2$d."
+msgstr "Переведено slug: %1$d. Редиректов добавлено: %2$d."
+
+msgid "Some entries are still left. Run the conversion again."
+msgstr "Остались ещё записи — запустите перевод снова."
+
+msgid "The AI Agents document cache was cleared."
+msgstr "Кеш документов AI Agents сброшен."
+
+msgid "Machine-readable discovery"
+msgstr "Машиночитаемое описание"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Module is on"
+msgstr "Модуль включён"
+
+msgid "Module is off"
+msgstr "Модуль выключен"
+
+msgid "live"
+msgstr "живой"
+
+msgid "paused"
+msgstr "пауза"
+
+msgid "Clear cache"
+msgstr "Сбросить кеш"
+
+msgid "Module"
+msgstr "Модуль"
+
+msgid "Enable AI Agents"
+msgstr "Включить AI Agents"
+
+msgid "Endpoints"
+msgstr "Адреса"
+
+msgid "Content (hybrid)"
+msgstr "Содержание (гибрид)"
+
+msgid "Empty fields do not break the documents: WordPress fills them in automatically."
+msgstr "Пустые поля не ломают документы: тогда берётся автоматика WordPress."
+
+msgid "Sources"
+msgstr "Источники"
+
+msgid "Post types"
+msgstr "Типы записей"
+
+msgid "Pulse limit"
+msgstr "Лимит pulse"
+
+msgid "llms-full limit"
+msgstr "Лимит llms-full"
+
+msgid "Exclude noindex"
+msgstr "Исключать noindex"
+
+msgid "Preview"
+msgstr "Просмотр"
+
+msgid "Turn the module on and save the settings, then open the URL."
+msgstr "Включите модуль и сохраните настройки, затем откройте URL."
+
+msgid "off by default"
+msgstr "выкл. по умолчанию"
+
+msgid "describedby links in HTML"
+msgstr "Ссылки describedby в HTML"
+
+msgid "Hints in robots.txt"
+msgstr "Указатели в robots.txt"
+
+msgid "Who / what"
+msgstr "Кто / что"
+
+msgid "Contacts"
+msgstr "Контакты"
+
+msgid "Facts"
+msgstr "Факты"
+
+msgid "Policy for agents"
+msgstr "Политика для агентов"
+
+msgid "Do not invent"
+msgstr "Не выдумывать"
+
+msgid "Plugin support"
+msgstr "Поддержка плагина"
+
+msgid "For any question, write to:"
+msgstr "По всем вопросам пишите:"
+
+msgid "Like the plugin?"
+msgstr "Нравится плагин?"
+
+msgid "If Dr.Slon Toolkit helps your project, you can say thanks by leaving a review. A good review helps the products and services get found."
+msgstr "Если Dr.Slon Toolkit помогает вашему проекту, вы можете отблагодарить, оставив отзыв. Хороший отзыв помогает продвигать продукты и услуги."
+
+msgid "Leave a review on Yandex Maps"
+msgstr "Оставить отзыв на Яндекс.Картах"
+
+msgid "You can also look at the other services."
+msgstr "Также вы можете ознакомиться с другими услугами."
+
+msgid "View services"
+msgstr "Посмотреть услуги"
+
+msgid "Plugin developed by IE Krivoshein"
+msgstr "Плагин разработан ИП Кривошеин"
+
+msgid "Dr.Slon Toolkit could not start: the installation is damaged. Reinstall the plugin from WordPress.org."
+msgstr "Не удалось запустить Dr.Slon Toolkit: повреждена установка. Установите плагин заново из каталога WordPress.org."
+
+msgid "Dr.Slon Toolkit could not start: the installation is damaged. Download the ZIP from GitHub Releases (not Code → Download ZIP) and install it again."
+msgstr "Не удалось запустить Dr.Slon Toolkit: повреждена установка. Скачайте ZIP из GitHub Releases (не Code → Download ZIP) и установите заново."
+
+msgid "Modular toolkit for client WordPress sites."
+msgstr "Модульный плагин WordPress для задач клиентских сайтов."

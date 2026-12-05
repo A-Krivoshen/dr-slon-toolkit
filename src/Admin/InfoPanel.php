@@ -32,27 +32,27 @@ final class InfoPanel
         ?>
         <div class="dstk-info-panels">
             <section class="card dstk-info-panel" aria-labelledby="dstk-support-title">
-                <h2 id="dstk-support-title" class="dstk-info-panel__title"><?php echo esc_html__('Поддержка плагина', 'dr-slon-toolkit'); ?></h2>
+                <h2 id="dstk-support-title" class="dstk-info-panel__title"><?php echo esc_html__('Plugin support', 'dr-slon-toolkit'); ?></h2>
                 <p class="dstk-info-panel__text">
-                    <?php echo esc_html__('По всем вопросам пишите:', 'dr-slon-toolkit'); ?>
+                    <?php echo esc_html__('For any question, write to:', 'dr-slon-toolkit'); ?>
                     <a href="mailto:aleksey@krivoshein.site">aleksey@krivoshein.site</a>.
                 </p>
             </section>
 
             <section class="card dstk-info-panel" aria-labelledby="dstk-review-title">
-                <h2 id="dstk-review-title" class="dstk-info-panel__title"><?php echo esc_html__('Нравится плагин?', 'dr-slon-toolkit'); ?></h2>
+                <h2 id="dstk-review-title" class="dstk-info-panel__title"><?php echo esc_html__('Like the plugin?', 'dr-slon-toolkit'); ?></h2>
                 <p class="dstk-info-panel__text">
-                    <?php echo esc_html__('Если Dr.Slon Toolkit помогает вашему проекту, вы можете отблагодарить, оставив отзыв. Хороший отзыв помогает продвигать продукты и услуги.', 'dr-slon-toolkit'); ?>
+                    <?php echo esc_html__('If Dr.Slon Toolkit helps your project, you can say thanks by leaving a review. A good review helps the products and services get found.', 'dr-slon-toolkit'); ?>
                 </p>
                 <p class="dstk-info-panel__actions">
                     <a class="button button-primary" href="<?php echo esc_url('https://yandex.ru/maps/org/ip_krivoshein_aleksey_sergeyevich/100156734340/reviews/'); ?>" target="_blank" rel="noopener noreferrer">
-                        <?php echo esc_html__('Оставить отзыв на Яндекс.Картах', 'dr-slon-toolkit'); ?>
+                        <?php echo esc_html__('Leave a review on Yandex Maps', 'dr-slon-toolkit'); ?>
                     </a>
                 </p>
-                <p class="dstk-info-panel__text"><?php echo esc_html__('Также вы можете ознакомиться с другими услугами.', 'dr-slon-toolkit'); ?></p>
+                <p class="dstk-info-panel__text"><?php echo esc_html__('You can also look at the other services.', 'dr-slon-toolkit'); ?></p>
                 <p class="dstk-info-panel__actions">
                     <a class="button" href="<?php echo esc_url('https://krivoshein.site/prays-list/'); ?>" target="_blank" rel="noopener noreferrer">
-                        <?php echo esc_html__('Посмотреть услуги', 'dr-slon-toolkit'); ?>
+                        <?php echo esc_html__('View services', 'dr-slon-toolkit'); ?>
                     </a>
                 </p>
             </section>

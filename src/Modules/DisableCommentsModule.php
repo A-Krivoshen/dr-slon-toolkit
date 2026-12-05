@@ -78,8 +78,8 @@ final class DisableCommentsModule implements ModuleInterface
         unset($post_id);
 
         wp_die(
-            esc_html__('Комментарии отключены на этом сайте.', 'dr-slon-toolkit'),
-            esc_html__('Комментарии отключены', 'dr-slon-toolkit'),
+            esc_html__('Comments are disabled on this site.', 'dr-slon-toolkit'),
+            esc_html__('Comments are disabled', 'dr-slon-toolkit'),
             ['response' => 403]
         );
     }
@@ -95,7 +95,7 @@ final class DisableCommentsModule implements ModuleInterface
 
         return new WP_Error(
             'dstk_comments_disabled',
-            __('Комментарии отключены на этом сайте.', 'dr-slon-toolkit'),
+            __('Comments are disabled on this site.', 'dr-slon-toolkit'),
             ['status' => 403]
         );
     }

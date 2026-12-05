@@ -103,11 +103,44 @@ function dstk_release_safe_relative_path(string $name, string $prefix): string
     return $relative;
 }
 
-function dstk_verify_release_archive(string $archive_path, string $version): void
+function dstk_release_assert_wporg_metadata(string $main_file, string $readme, string $version): void
 {
     dstk_release_assert_version($version);
 
-    if (basename($archive_path) !== 'dr-slon-toolkit-' . $version . '.zip') {
+    $header_version = dstk_release_metadata_value('/^[ \t]*\* Version:\s*([^\r\n]+)/m', $main_file, 'plugin header version');
+    $constant_version = dstk_release_metadata_value(
+        '/^[ \t]*const[ \t]+DSTK_VERSION[ \t]*=[ \t]*[\'\"]([^\'\"]+)[\'\"][ \t]*;[ \t]*$/m',
+        $main_file,
+        'DSTK_VERSION value'
+    );
+    $stable_version = dstk_release_metadata_value('/^Stable tag:\s*([^\r\n]+)/mi', $readme, 'readme stable tag');
+
+    if ($header_version !== $version || $constant_version !== $version || $stable_version !== $version) {
+        throw new RuntimeException('Plugin header, DSTK_VERSION, readme stable tag, and release version must match.');
+    }
+
+    if (preg_match('/^[ \t]*\* Update URI:/m', $main_file) === 1) {
+        throw new RuntimeException('WordPress.org package must not set Update URI.');
+    }
+
+    if (! str_contains($main_file, "define('DSTK_DISTRIBUTION', 'wordpress.org')")) {
+        throw new RuntimeException('WordPress.org package must set DSTK_DISTRIBUTION to wordpress.org.');
+    }
+}
+
+function dstk_verify_release_archive(string $archive_path, string $version, string $channel = 'github'): void
+{
+    dstk_release_assert_version($version);
+
+    if (! in_array($channel, ['github', 'wordpress.org'], true)) {
+        throw new RuntimeException('Unknown release channel: ' . $channel);
+    }
+
+    $expected_name = $channel === 'wordpress.org'
+        ? 'dr-slon-toolkit-' . $version . '-wporg.zip'
+        : 'dr-slon-toolkit-' . $version . '.zip';
+
+    if (basename($archive_path) !== $expected_name) {
         throw new RuntimeException('Release archive filename does not match the release version.');
     }
 
@@ -197,9 +230,27 @@ function dstk_verify_release_archive(string $archive_path, string $version): voi
             'readme.txt',
             'src/Core/Plugin.php',
             'src/Integrations/GitHubReleaseUpdater.php',
+            'src/Integrations/RegisterGitHubUpdater.php',
+            'languages/dr-slon-toolkit-ru_RU.po',
+            'languages/dr-slon-toolkit-ru_RU.mo',
             'uninstall.php',
             'vendor/autoload.php',
         ];
+
+        $updater_files = [
+            'src/Integrations/GitHubReleaseUpdater.php',
+            'src/Integrations/RegisterGitHubUpdater.php',
+        ];
+
+        if ($channel === 'wordpress.org') {
+            $required = array_values(array_diff($required, $updater_files));
+
+            foreach ($updater_files as $updater_file) {
+                if (isset($files[$updater_file])) {
+                    throw new RuntimeException('WordPress.org package must not include ' . $updater_file);
+                }
+            }
+        }
 
         foreach ($required as $file) {
             if (! isset($files[$file])) {
@@ -225,7 +276,27 @@ function dstk_verify_release_archive(string $archive_path, string $version): voi
             throw new RuntimeException('Unable to read release metadata files.');
         }
 
-        dstk_release_assert_metadata($main_file, $readme, $version);
+        if ($channel === 'wordpress.org') {
+            dstk_release_assert_wporg_metadata($main_file, $readme, $version);
+
+            foreach (array_keys($files) as $file) {
+                if (! str_ends_with($file, '.php')) {
+                    continue;
+                }
+
+                $contents = $archive->getFromName($prefix . $file);
+
+                if (! is_string($contents)) {
+                    throw new RuntimeException('Unable to read release PHP file: ' . $file);
+                }
+
+                if (str_contains($contents, 'api.github.com') || str_contains($contents, 'class GitHubReleaseUpdater')) {
+                    throw new RuntimeException('WordPress.org package still contains the GitHub updater: ' . $file);
+                }
+            }
+        } else {
+            dstk_release_assert_metadata($main_file, $readme, $version);
+        }
     } finally {
         $archive->close();
     }
@@ -235,6 +306,14 @@ function dstk_release_cli(array $arguments): int
 {
     if (count($arguments) === 3 && $arguments[1] === '--source') {
         fwrite(STDOUT, dstk_release_source_version((string) $arguments[2]) . "\n");
+        return 0;
+    }
+
+    if (count($arguments) === 4 && $arguments[1] === '--wporg') {
+        $archive_path = (string) $arguments[2];
+        $version = (string) $arguments[3];
+        dstk_verify_release_archive($archive_path, $version, 'wordpress.org');
+        fwrite(STDOUT, 'WordPress.org archive verified: ' . $archive_path . "\n");
         return 0;
     }
 
@@ -249,6 +328,7 @@ function dstk_release_cli(array $arguments): int
     fwrite(STDERR, "Usage:\n");
     fwrite(STDERR, "  php tools/verify-release.php --source <source-directory>\n");
     fwrite(STDERR, "  php tools/verify-release.php <archive.zip> <version>\n");
+    fwrite(STDERR, "  php tools/verify-release.php --wporg <archive.zip> <version>\n");
     return 1;
 }
 

@@ -143,7 +143,7 @@ final class YandexCaptchaModule implements ModuleInterface
 
         return new WP_Error(
             $error_code,
-            __('Подтвердите, что вы не робот.', 'dr-slon-toolkit')
+            __('Confirm that you are not a robot.', 'dr-slon-toolkit')
         );
     }
 
@@ -160,9 +160,9 @@ final class YandexCaptchaModule implements ModuleInterface
         echo '<div class="notice notice-warning"><p>';
 
         if ($this->provider() === 'google') {
-            echo esc_html__('Google reCAPTCHA включена, но не работает: укажите ключ сайта и секретный ключ.', 'dr-slon-toolkit');
+            echo esc_html__('Google reCAPTCHA is on, but it is not working: enter the site key and the secret key.', 'dr-slon-toolkit');
         } else {
-            echo esc_html__('Yandex SmartCaptcha включена, но не работает: укажите клиентский и серверный ключи.', 'dr-slon-toolkit');
+            echo esc_html__('Yandex SmartCaptcha is on, but it is not working: enter the client key and the server key.', 'dr-slon-toolkit');
         }
 
         echo '</p></div>';

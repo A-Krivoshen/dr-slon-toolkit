@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace DrSlon\Toolkit\Tests\Unit;
 
 use DrSlon\Toolkit\Admin\SettingsPage;
+use DrSlon\Toolkit\Core\Plugin;
 use DrSlon\Toolkit\Core\Settings;
 use DrSlon\Toolkit\Modules\IndexNowModule;
 use DrSlon\Toolkit\Modules\MaintenanceModule;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 final class MaintenanceModuleTest extends TestCase
 {
@@ -77,19 +79,72 @@ final class MaintenanceModuleTest extends TestCase
         self::assertFalse(MaintenanceModule::should_block($this->context(['enabled' => false])));
     }
 
-    public function test_page_marks_itself_noindex_and_credits_the_author(): void
+    public function test_page_marks_itself_noindex_and_hides_the_credit_until_opt_in(): void
     {
         $html = (new MaintenanceModule())->page_markup();
 
         self::assertStringContainsString('name="robots" content="noindex, nofollow, noarchive"', $html);
-        self::assertStringContainsString('Сайт на реконструкции', $html);
+        self::assertStringContainsString('Site under reconstruction', $html);
+        self::assertStringContainsString('This page is temporarily closed.', $html);
         self::assertStringContainsString('Dr.Slon Toolkit ' . DSTK_VERSION, $html);
+        self::assertStringNotContainsString('https://krivoshein.site', $html);
+        self::assertStringContainsString('<h1>', $html);
+        self::assertStringNotContainsString('<script', strtolower($html));
+    }
+
+    public function test_page_shows_the_developer_link_when_the_admin_opts_in(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_settings'] = [
+            'maintenance' => [
+                'show_credit' => true,
+            ],
+        ];
+
+        $html = (new MaintenanceModule())->page_markup();
+
         self::assertStringContainsString('href="https://krivoshein.site"', $html);
         self::assertStringContainsString('target="_blank"', $html);
         self::assertStringContainsString('rel="noopener noreferrer"', $html);
-        self::assertStringContainsString('Плагин разработан ИП Кривошеин', $html);
-        self::assertStringContainsString('<h1>', $html);
-        self::assertStringNotContainsString('<script', strtolower($html));
+        self::assertStringContainsString('Plugin developed by IE Krivoshein', $html);
+    }
+
+    public function test_legacy_stock_copy_follows_the_english_catalog(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_settings'] = [
+            'maintenance' => [
+                'heading' => MaintenanceModule::LEGACY_HEADING,
+                'message' => MaintenanceModule::LEGACY_MESSAGE,
+            ],
+        ];
+
+        $html = (new MaintenanceModule())->page_markup();
+
+        self::assertStringContainsString('Site under reconstruction', $html);
+        self::assertStringContainsString('This page is temporarily closed.', $html);
+        self::assertStringNotContainsString(MaintenanceModule::LEGACY_HEADING, $html);
+    }
+
+    public function test_upgrade_from_0_15_keeps_the_developer_link(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_version'] = '0.15.0';
+        $GLOBALS['dstk_test_options']['dstk_settings'] = [
+            'modules' => ['maintenance' => true],
+        ];
+
+        $method = new ReflectionMethod(Plugin::class, 'maybe_upgrade');
+        $method->invoke(new Plugin());
+
+        self::assertTrue($GLOBALS['dstk_test_options']['dstk_settings']['maintenance']['show_credit']);
+        self::assertSame(DSTK_VERSION, $GLOBALS['dstk_test_options']['dstk_version']);
+    }
+
+    public function test_fresh_install_does_not_force_the_developer_link(): void
+    {
+        $method = new ReflectionMethod(Plugin::class, 'maybe_upgrade');
+        $method->invoke(new Plugin());
+
+        self::assertArrayNotHasKey('dstk_settings', $GLOBALS['dstk_test_options']);
+        self::assertSame(DSTK_VERSION, $GLOBALS['dstk_test_options']['dstk_version']);
     }
 
     public function test_custom_copy_is_escaped_and_hostile_markup_is_stripped_on_save(): void
@@ -246,7 +301,7 @@ final class MaintenanceModuleTest extends TestCase
         $result = (new IndexNowModule())->submit_manual_url('https://example.test/post');
 
         self::assertFalse($result['success']);
-        self::assertStringContainsString('реконструкция', $result['message']);
+        self::assertStringContainsString('maintenance mode', $result['message']);
     }
 
     public function test_register_hooks_the_gate_and_the_admin_notice(): void

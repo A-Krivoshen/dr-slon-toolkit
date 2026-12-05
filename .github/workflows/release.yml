@@ -43,7 +43,9 @@ jobs:
         shell: bash
         run: |
           composer build-release
+          DSTK_SKIP_RELEASE_BUILD=1 bash tools/build-wporg.sh
           test -f "dist/dr-slon-toolkit-${GITHUB_REF_NAME#v}.zip"
+          test -f "dist/dr-slon-toolkit-${GITHUB_REF_NAME#v}-wporg.zip"
 
       - name: Upload verified ZIP
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -75,6 +77,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           gh release create "$GITHUB_REF_NAME" \
             "dist/dr-slon-toolkit-$VERSION.zip" \
+            "dist/dr-slon-toolkit-$VERSION-wporg.zip" \
             --verify-tag \
             --generate-notes \
             --title "Dr.Slon Toolkit $VERSION"

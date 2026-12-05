@@ -182,7 +182,7 @@ final class RestApiControlModule implements ModuleInterface
 
         return new WP_Error(
             'dstk_rest_forbidden',
-            __('Доступ к REST API ограничен настройками сайта.', 'dr-slon-toolkit'),
+            __('REST API access is limited by the site settings.', 'dr-slon-toolkit'),
             ['status' => $status]
         );
     }

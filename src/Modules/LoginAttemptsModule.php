@@ -40,7 +40,7 @@ final class LoginAttemptsModule implements ModuleInterface
             'dstk_login_locked',
             sprintf(
                 /* translators: %d: minutes remaining */
-                __('Слишком много неудачных попыток входа. Подождите %d мин.', 'dr-slon-toolkit'),
+                __('Too many failed login attempts. Wait %d minutes.', 'dr-slon-toolkit'),
                 $this->minutes_remaining()
             )
         );

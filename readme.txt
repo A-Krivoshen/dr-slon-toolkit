@@ -2,171 +2,159 @@
 Contributors: A-Krivoshen
 Tags: toolkit, maintenance, security, transliteration, indexnow
 Requires at least: 6.6
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.15.0
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Модульный плагин WordPress для практических задач клиентских сайтов.
+Modular tools for client WordPress sites: hidden login, captcha, IndexNow, sitemap, redirects, and maintenance.
 
 == Description ==
 
-Dr.Slon Toolkit — модульный плагин, созданный с нуля (clean-room) для WordPress-проектов.
+Dr.Slon Toolkit is a modular plugin for everyday work on client WordPress sites. Each module is off until you turn it on.
 
-Этот релиз включает:
-- модульную архитектуру с PSR-4 (vendor autoload в релизе или встроенный loader)
-- центральный класс запуска
-- понятную страницу настроек и отдельную встроенную справку
-- переключатели модулей
-- модуль «Скрытый вход»
-- модуль «REST API Control»
-- модуль «IndexNow»
-- модуль «Sitemap»
-- модуль «Update Controls»
-- модуль «Транслитерация»
-- модуль «Отключение комментариев»
-- модуль «Очистка»
-- модуль «Реконструкция»: заглушка для посетителей, ответ 503 и noindex
-- модуль «AI Agents» (`/ai.txt`, `/llms.txt`, `/llms-full.txt`, `/agents.md`)
-- интеграцию с The SEO Framework для Sitemap, IndexNow и AI Agents
-- безопасные обновления из GitHub Releases
+The admin interface follows the WordPress language. English is the source language. Russian ships with the plugin and is used when the site language is Russian.
 
-Для модуля «Скрытый вход»:
-- поддерживается настраиваемый slug входа;
-- при изменении slug правила маршрутизации обновляются автоматически;
-- доступен аварийный bypass через `KRV_DSTK_DISABLE_HIDE_LOGIN` в `wp-config.php`.
+Included modules:
 
-IndexNow отправляет автоматические уведомления через WP-Cron, учитывает Search Engine Visibility и не отправляет URL, которые The SEO Framework пометил noindex или другим canonical.
+* Hidden login, with an emergency constant in wp-config.php
+* Login captcha: Yandex SmartCaptcha or the Google reCAPTCHA v2 checkbox, one at a time
+* Login Attempts, with an IP allow list
+* REST API Control
+* IndexNow
+* XML sitemap, skipped when The SEO Framework already serves one
+* Update Controls for native WordPress auto-updates
+* URL transliteration, including a one-time conversion of existing Cyrillic slugs
+* Disable comments
+* Cleanup of emoji, embeds, XML-RPC, and selected head tags
+* Maintenance: a holding page, HTTP 503, and noindex for visitors
+* AI Agents documents at /ai.txt, /llms.txt, /llms-full.txt, and /agents.md
+* Redirect Manager for exact 301/302 rules
 
-Обновления принимаются только из готового ZIP-asset GitHub Release (`dr-slon-toolkit-x.y.z.zip`). Source code ZIP с кнопки Code не используется. Перед установкой проверяются SHA-256, версия и структура архива.
+The SEO Framework stays in charge of its own title, description, canonical, schema, robots, and sitemap. When it is active, the toolkit sitemap does not run, and IndexNow and AI Agents honor noindex and an external canonical.
+
+= External services =
+
+The plugin does not call home on its own. These modules send data only after you enable them:
+
+* IndexNow sends the public URL you publish to the endpoint you choose: IndexNow, Bing, or Yandex.
+* Yandex SmartCaptcha loads its widget from Yandex and checks the token at smartcaptcha.cloud.yandex.ru. Yandex may receive the visitor IP.
+* Google reCAPTCHA loads a script from google.com and checks the token at google.com. Use it only on networks that can reach Google.
+
+A copy installed from a GitHub Release checks api.github.com for a new release ZIP. The package submitted to WordPress.org does not include that updater. Install only one copy of the plugin.
 
 == Installation ==
 
-1. Скачайте `dr-slon-toolkit-x.y.z.zip` со страницы GitHub Releases (не Code → Download ZIP).
-2. Установите архив через **Плагины → Добавить новый → Загрузить плагин**.
-3. Активируйте плагин.
-4. Настройте модули в меню **Dr.Slon Toolkit**.
+1. In WordPress open Plugins, Add New, and search for Dr.Slon Toolkit. You can also upload the plugin ZIP.
+2. Activate the plugin.
+3. Open the Dr.Slon Toolkit menu and turn on one module at a time.
 
-Composer на сервере клиента не требуется.
+WordPress 6.6 or newer and PHP 8.1 or newer are required. Composer is not required on the site.
 
-== Development ==
+== Frequently Asked Questions ==
 
-Composer нужен только разработчику:
-- для локальной разработки (`composer install`);
-- для сборки релизного ZIP (`composer build-release` или `bash tools/build-release.sh`).
-- для публикации: push тега `vX.Y.Z` запускает workflow, который прикрепляет проверенный ZIP к GitHub Release.
+= How do I switch the admin language? =
+
+Set the site language, or the user's admin language, in WordPress. English is the default. Russian is included.
+
+= The SEO Framework is already installed. What happens? =
+
+The toolkit does not replace TSF titles, descriptions, canonicals, schema, or robots. Its sitemap stays off while TSF serves a sitemap. IndexNow and AI Agents skip URLs that TSF marks noindex or points at another canonical.
+
+= I cannot find wp-login.php. =
+
+Hidden login answers direct requests for wp-login.php with a 404, except password reset and recovery mode. Add this line to wp-config.php and load any admin URL:
+
+`define('KRV_DSTK_DISABLE_HIDE_LOGIN', true);`
+
+Then change the slug or turn the module off.
+
+= Does the captcha cover password reset and XML-RPC? =
+
+No. The widget is on the login form only, including a hidden login URL. Password reset and XML-RPC stay as WordPress ships them.
+
+= Why is the developer link missing from the holding page? =
+
+The link is off until you check "Show a link to the developer on the holding page". Sites updated from 0.15.0 keep the link they already showed.
 
 == Changelog ==
 
+= 0.16.0 =
+* The admin interface source language is English. Russian is bundled and follows the WordPress language.
+* The WordPress.org package has no GitHub updater and no Update URI. Copies installed from GitHub Releases still update from GitHub.
+* The maintenance holding page shows the developer link only after you opt in. An update from 0.15.0 keeps the link.
+* Tested up to WordPress 7.1.
+
 = 0.15.0 =
-* На форме входа можно выбрать Яндекс SmartCaptcha или Google reCAPTCHA v2 (галочка «Я не робот»). Одновременно работает один провайдер.
-* Уже включённый модуль остаётся на Яндексе, ключи не сбрасываются. Секретный ключ Google, как и серверный ключ Яндекса, не стирается пустым полем.
-* Score-ключ (бывшая v3) не используется. Восстановление пароля и XML-RPC по-прежнему без капчи.
+* The login form can use Yandex SmartCaptcha or the Google reCAPTCHA v2 checkbox. Only one provider runs at a time.
+* An already enabled module stays on Yandex and keeps its keys. An empty Google secret field does not erase the saved secret.
+* A score key (the former v3) is not accepted. Password reset and XML-RPC stay without captcha.
 
 = 0.14.0 =
-* Модуль «Реконструкция»: публичный сайт закрывается заглушкой. Ответ 503, Retry-After и noindex. Администратор видит сайт, вход и wp-admin остаются открытыми.
-* Внизу заглушки указаны версия плагина и ссылка на разработчика. В админке, пока модуль включён, висит предупреждение.
-* IndexNow не отправляет адреса, пока сайт закрыт.
+* Maintenance closes the public site with a holding page, HTTP 503, Retry-After, and noindex. An administrator still sees the site. Login and wp-admin stay open.
+* The holding page can show the plugin version and a developer link. While the module is on, the admin shows a warning.
+* IndexNow does not submit URLs while the site is closed.
 
 = 0.13.1 =
-* Login Attempts: белый список IP. Эти адреса не считаются и не блокируются.
-* Уведомление о The SEO Framework только на страницах Dr.Slon Toolkit.
+* Login Attempts: an IP allow list. Those addresses are not counted and are not locked.
+* The SEO Framework notice is shown only on Dr.Slon Toolkit screens.
 
 = 0.13.0 =
-* Redirect Manager: список из двух полей, перетаскивание порядка, выключатель правила и проверка адреса.
-* Пачкой по-прежнему можно дописать строки вида /старый -> /новый | 302.
+* Redirect Manager: a row for from, to, 301/302, and a per-rule switch. Drag to reorder, and check a saved address.
+* Bulk paste still accepts lines such as /old -> /new | 302.
 
 = 0.12.2 =
-* Капча на входе больше не пропускает верный пароль: отказ остаётся после проверки WordPress.
-* Блокировка IP тоже не снимается успешным паролем.
+* A captcha failure is no longer cleared by a correct password. The rejection stays after the WordPress password check.
+* An IP lockout is not cleared by a correct password either.
 
 = 0.12.1 =
-* Кнопка «Войти» не выпадает из формы, когда включена Yandex SmartCaptcha.
+* The Log In button stays inside the form when Yandex SmartCaptcha is on.
 
 = 0.12.0 =
-* Yandex SmartCaptcha вписана в форму входа WordPress.
-* Массовый перевод существующих кириллических URL со 301.
+* Yandex SmartCaptcha is part of the WordPress login form.
+* Existing Cyrillic URLs can be converted in bulk, with a 301 from the old address.
 
 = 0.11.0 =
-* Yandex SmartCaptcha на входе в админку.
-* Login Attempts — блокировка IP после неверных паролей.
-* Redirect Manager — точные 301/302 редиректы.
+* Yandex SmartCaptcha on the login form.
+* Login Attempts locks an IP after wrong passwords.
+* Redirect Manager stores exact 301 and 302 redirects.
 
 = 0.10.0 =
-* Модуль AI Agents: UTF-8 документы для ИИ без файлов на диске, pulse по желанию.
-* Общая индексация Sitemap/IndexNow/AI, fail-open TSF, fingerprint rewrite.
-* Вкладка AI Agents в админке.
+* AI Agents serves UTF-8 documents for agents without writing files to disk. The pulse feed is optional.
+* Shared indexability rules for the sitemap, IndexNow, and AI Agents, with a fail-open TSF mode.
+* An AI Agents admin screen.
 
 = 0.9.1 =
-* Hide Login: закрыт обход slug через dstk_custom_login=1.
-* REST API Control: editor-маршруты только для авторизованных; allowlist capability.
-* Update Controls: legacy security → minor; режим security убран из UI.
-* Rewrite flush, IndexNow, Sitemap, Disable Comments, multisite seed/uninstall hardening.
-* Unit-тесты REST, Hide Login, security→minor.
+* Hidden login no longer accepts a bypass through dstk_custom_login=1.
+* REST API Control keeps editor routes for logged-in users and checks the allow-list capability.
+* Update Controls maps a legacy security value to minor. The security mode is gone from the UI.
 
 = 0.9.0 =
-* Исправлены критические сценарии настроек, транслитерации, Hide Login и Update Controls.
-* IndexNow переведён на асинхронную очередь с повторами и интеграцией The SEO Framework.
-* Sitemap получил пагинацию, кеширование, поддержку страниц и подкаталогов.
-* Добавлены автообновления через проверенные assets GitHub Releases.
-* Добавлены новый интерфейс, страница помощи, unit-тесты, PHPCS и CI.
-* Лицензия и релизная сборка синхронизированы с GPL-2.0-or-later.
-
-= 0.8.3 =
-* Усилен MVP «REST API Control»: улучшена нормализация whitelist-маршрутов через безопасный разбор пути URL.
-* Для whitelist namespace добавлена дополнительная runtime-санитизация как защита от некорректных значений в опциях.
-
-= 0.8.2 =
-* Синхронизирована документация и релизные данные с фактическим составом модулей.
-* Подтверждено, что модули Redirect Manager и Login Attempts в текущем релизе не реализованы и остаются в roadmap.
-
-= 0.8.1 =
-* Выполнен pre-release hardening: исправлена типобезопасность фильтров модуля «Update Controls» для корректной работы с null/boolean значениями WordPress.
-* В uninstall добавлена очистка служебного кеша `dstk_indexnow_cache`.
+* Fixes for settings, transliteration, hidden login, and Update Controls.
+* IndexNow uses an async queue with retries and The SEO Framework integration.
+* The sitemap gained pagination, caching, pages, and subdirectory support.
+* Release archive checks, the admin UI, help, unit tests, and coding standards.
 
 = 0.8.0 =
-* Добавлен первый безопасный MVP модуля «Update Controls».
-* Добавлены настройки режима автообновлений ядра: all, minor, security (MVP), off.
-* Добавлены отдельные переключатели автообновлений плагинов, тем, переводов и e-mail уведомлений.
-* Реализация построена на нативных фильтрах WordPress без хака ядра и без отдельной cron-логики.
-
-= 0.7.1 =
-* Упрощён и стабилизирован MVP «Sitemap»: снижена тяжесть запросов и убраны лишние проверки мета-ключей.
-* Добавлен фильтр `dstk_sitemap_is_noindex` для безопасного исключения noindex-записей без жёсткой привязки к сторонним SEO-плагинам.
-* Уточнён TSF-safe режим: sitemap Dr.Slon Toolkit не активируется, если The SEO Framework обслуживает sitemap.
+* First Update Controls module: core mode, and separate switches for plugins, themes, translations, and email notices.
 
 = 0.7.0 =
-* Добавлен первый безопасный MVP модуля «Sitemap».
-* Реализованы маршруты `/sitemap.xml`, `/sitemap-pt-{post_type}.xml`, `/sitemap-tax-{taxonomy}.xml`.
-* Добавлены настройки включения sitemap runtime и выбора типов записей/таксономий.
-* Добавлено TSF-safe поведение: при активном The SEO Framework sitemap Dr.Slon Toolkit не отдаётся, чтобы избежать дублей.
-
-= 0.6.1 =
-* Выполнен hardening MVP модуля «IndexNow».
-* Усилен runtime отдачи ключа `/<key>.txt` (предсказуемое поведение для GET/HEAD).
-* Добавлен runtime-whitelist endpoint и безопасный fallback при некорректном значении.
-* Улучшен антидубль отправок URL, чтобы снизить конфликты между ручной и автоматической отправкой.
+* First sitemap module. It stays off when The SEO Framework serves the sitemap.
 
 = 0.6.0 =
-* Добавлен MVP модуля «IndexNow».
-* Добавлена автоматическая отправка URL при publish/update/trash/delete поддерживаемых типов записей.
-* Добавлена ручная отправка URL из админки с nonce и проверкой прав.
-* Добавлен безопасный публичный ключ по адресу `/<key>.txt` без записи файла на диск.
+* First IndexNow module, including a public key URL that does not write a file to disk.
 
 = 0.5.0 =
-* Выполнен hardening MVP модуля «REST API Control».
-* Добавлен встроенный системный allowlist WordPress, который не зависит от редактируемых настроек.
-* Добавлены префиксные маршруты (без regex) для критичных REST-сценариев редактора и медиа.
-* Поле системных маршрутов в настройках теперь только расширяет встроенный allowlist.
+* REST API Control keeps a built-in system allow list that settings can only extend.
 
 = 0.3.0 =
-* Добавлен MVP модуля «REST API Control».
-* Добавлены режимы доступа к REST API: разрешить всем, только авторизованным, whitelist.
-* Добавлены whitelist маршрутов, whitelist namespace, доверенная capability и список системных маршрутов.
+* REST API Control with open, logged-in, and allow-list modes.
 
 = 0.2.0 =
-* Первая рабочая версия с модульной архитектурой.
-* Добавлены модули «Скрытый вход», «Транслитерация», «Отключение комментариев» и «Очистка».
-* Добавлены модульные настройки и уведомление о совместимости с TSF.
-* Улучшена обработка вложенных настроек, сложных случаев slug и консервативной очистки.
+* First usable release: hidden login, transliteration, disable comments, cleanup, and a The SEO Framework compatibility notice.
+
+== Upgrade Notice ==
+
+= 0.16.0 =
+English is now the source language of the admin. Russian sites keep Russian through the bundled translation. The developer link on the holding page is opt-in for new installs.

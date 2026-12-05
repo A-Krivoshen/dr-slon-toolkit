@@ -233,8 +233,8 @@ final class GoogleRecaptchaTest extends TestCase
         (new YandexCaptchaModule())->render_incomplete_notice();
         $html = (string) ob_get_clean();
 
-        self::assertStringContainsString('ключ сайта и секретный ключ', $html);
-        self::assertStringNotContainsString('клиентский и серверный', $html);
+        self::assertStringContainsString('site key and the secret key', $html);
+        self::assertStringNotContainsString('client key and the server key', $html);
     }
 
     public function test_posted_token_ignores_non_string(): void

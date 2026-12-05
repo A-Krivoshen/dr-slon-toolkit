@@ -379,7 +379,7 @@ final class YandexCaptchaModuleTest extends TestCase
         $html = (string) ob_get_clean();
 
         self::assertStringContainsString('notice-warning', $html);
-        self::assertStringContainsString('клиентский и серверный ключи', $html);
+        self::assertStringContainsString('client key and the server key', $html);
     }
 
     public function test_incomplete_notice_silent_when_runtime_enabled(): void

@@ -38,7 +38,7 @@ final class AiAgentsPage
     public function handle_purge_cache(): void
     {
         if (! current_user_can('manage_options')) {
-            wp_die(esc_html__('Недостаточно прав для выполнения действия.', 'dr-slon-toolkit'));
+            wp_die(esc_html__('You do not have permission to perform this action.', 'dr-slon-toolkit'));
         }
 
         check_admin_referer('dstk_ai_purge_cache', 'dstk_ai_purge_nonce');
@@ -73,7 +73,7 @@ final class AiAgentsPage
             <?php settings_errors(); ?>
 
             <?php if ($purged) : ?>
-                <div class="notice notice-success"><p><?php echo esc_html__('Кеш документов AI Agents сброшен.', 'dr-slon-toolkit'); ?></p></div>
+                <div class="notice notice-success"><p><?php echo esc_html__('The AI Agents document cache was cleared.', 'dr-slon-toolkit'); ?></p></div>
             <?php endif; ?>
 
             <main class="dstk-main-card">
@@ -85,9 +85,9 @@ final class AiAgentsPage
                 </div>
 
                 <section class="dstk-help-card">
-                    <h2><?php echo esc_html__('Статус', 'dr-slon-toolkit'); ?></h2>
+                    <h2><?php echo esc_html__('Status', 'dr-slon-toolkit'); ?></h2>
                     <p>
-                        <strong><?php echo esc_html($enabled ? __('Модуль включён', 'dr-slon-toolkit') : __('Модуль выключен', 'dr-slon-toolkit')); ?></strong>
+                        <strong><?php echo esc_html($enabled ? __('Module is on', 'dr-slon-toolkit') : __('Module is off', 'dr-slon-toolkit')); ?></strong>
                     </p>
                     <ul class="dstk-steps">
                         <?php foreach ($this->endpoint_catalog() as $kind => $meta) : ?>
@@ -99,14 +99,14 @@ final class AiAgentsPage
                             <li>
                                 <code><?php echo esc_html($display_url); ?></code>
                                 —
-                                <?php echo esc_html($live ? __('живой', 'dr-slon-toolkit') : __('пауза', 'dr-slon-toolkit')); ?>
+                                <?php echo esc_html($live ? __('live', 'dr-slon-toolkit') : __('paused', 'dr-slon-toolkit')); ?>
                             </li>
                         <?php endforeach; ?>
                     </ul>
                     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                         <?php wp_nonce_field('dstk_ai_purge_cache', 'dstk_ai_purge_nonce'); ?>
                         <input type="hidden" name="action" value="dstk_ai_purge_cache">
-                        <?php submit_button(__('Сбросить кеш', 'dr-slon-toolkit'), 'secondary', 'submit', false); ?>
+                        <?php submit_button(__('Clear cache', 'dr-slon-toolkit'), 'secondary', 'submit', false); ?>
                     </form>
                 </section>
 
@@ -116,11 +116,11 @@ final class AiAgentsPage
                     <input type="hidden" name="dstk_settings[ai_agents][_submitted]" value="1">
 
                     <section class="dstk-help-card">
-                        <h2><?php echo esc_html__('Модуль', 'dr-slon-toolkit'); ?></h2>
+                        <h2><?php echo esc_html__('Module', 'dr-slon-toolkit'); ?></h2>
                         <label>
                             <input type="hidden" name="dstk_settings[modules][ai_agents]" value="0">
                             <input type="checkbox" name="dstk_settings[modules][ai_agents]" value="1" <?php checked($enabled); ?>>
-                            <?php echo esc_html__('Включить AI Agents', 'dr-slon-toolkit'); ?>
+                            <?php echo esc_html__('Enable AI Agents', 'dr-slon-toolkit'); ?>
                         </label>
                     </section>
 
@@ -138,8 +138,8 @@ final class AiAgentsPage
                     </section>
 
                     <section class="dstk-help-card">
-                        <h2><?php echo esc_html__('Содержание (гибрид)', 'dr-slon-toolkit'); ?></h2>
-                        <p class="description"><?php echo esc_html__('Пустые поля не ломают документы: тогда берётся автоматика WordPress.', 'dr-slon-toolkit'); ?></p>
+                        <h2><?php echo esc_html__('Content (hybrid)', 'dr-slon-toolkit'); ?></h2>
+                        <p class="description"><?php echo esc_html__('Empty fields do not break the documents: WordPress fills them in automatically.', 'dr-slon-toolkit'); ?></p>
                         <?php foreach ($this->textareas() as $key => $label) : ?>
                             <p>
                                 <label for="dstk-ai-<?php echo esc_attr($key); ?>"><strong><?php echo esc_html($label); ?></strong></label><br>
@@ -149,8 +149,8 @@ final class AiAgentsPage
                     </section>
 
                     <section class="dstk-help-card">
-                        <h2><?php echo esc_html__('Источники', 'dr-slon-toolkit'); ?></h2>
-                        <p><strong><?php echo esc_html__('Типы записей', 'dr-slon-toolkit'); ?></strong></p>
+                        <h2><?php echo esc_html__('Sources', 'dr-slon-toolkit'); ?></h2>
+                        <p><strong><?php echo esc_html__('Post types', 'dr-slon-toolkit'); ?></strong></p>
                         <?php
                         $selected_types = isset($ai['post_types']) && is_array($ai['post_types']) ? $ai['post_types'] : ['post', 'page'];
                         foreach (get_post_types([], 'objects') as $post_type => $object) {
@@ -167,13 +167,13 @@ final class AiAgentsPage
                         ?>
                         <p>
                             <label>
-                                <?php echo esc_html__('Лимит pulse', 'dr-slon-toolkit'); ?>
+                                <?php echo esc_html__('Pulse limit', 'dr-slon-toolkit'); ?>
                                 <input type="number" min="1" max="50" name="dstk_settings[ai_agents][pulse_limit]" value="<?php echo esc_attr((string) (int) ($ai['pulse_limit'] ?? 20)); ?>">
                             </label>
                         </p>
                         <p>
                             <label>
-                                <?php echo esc_html__('Лимит llms-full', 'dr-slon-toolkit'); ?>
+                                <?php echo esc_html__('llms-full limit', 'dr-slon-toolkit'); ?>
                                 <input type="number" min="1" max="100" name="dstk_settings[ai_agents][full_posts_limit]" value="<?php echo esc_attr((string) (int) ($ai['full_posts_limit'] ?? 30)); ?>">
                             </label>
                         </p>
@@ -181,15 +181,15 @@ final class AiAgentsPage
                             <label>
                                 <input type="hidden" name="dstk_settings[ai_agents][exclude_noindex]" value="0">
                                 <input type="checkbox" name="dstk_settings[ai_agents][exclude_noindex]" value="1" <?php checked(! empty($ai['exclude_noindex'])); ?>>
-                                <?php echo esc_html__('Исключать noindex', 'dr-slon-toolkit'); ?>
+                                <?php echo esc_html__('Exclude noindex', 'dr-slon-toolkit'); ?>
                             </label>
                         </p>
                     </section>
 
                     <section class="dstk-help-card">
-                        <h2><?php echo esc_html__('Просмотр', 'dr-slon-toolkit'); ?></h2>
+                        <h2><?php echo esc_html__('Preview', 'dr-slon-toolkit'); ?></h2>
                         <?php if (! $enabled) : ?>
-                            <p><?php echo esc_html__('Включите модуль и сохраните настройки, затем откройте URL.', 'dr-slon-toolkit'); ?></p>
+                            <p><?php echo esc_html__('Turn the module on and save the settings, then open the URL.', 'dr-slon-toolkit'); ?></p>
                         <?php else : ?>
                             <ul>
                                 <?php foreach (['ai', 'llms', 'llms_full', 'agents', 'pulse'] as $kind) : ?>
@@ -203,7 +203,7 @@ final class AiAgentsPage
                     </section>
 
                     <div class="dstk-save-bar">
-                        <?php submit_button(__('Сохранить изменения', 'dr-slon-toolkit'), 'primary', 'submit', false); ?>
+                        <?php submit_button(__('Save Changes', 'dr-slon-toolkit'), 'primary', 'submit', false); ?>
                     </div>
                 </form>
             </main>
@@ -238,9 +238,9 @@ final class AiAgentsPage
             'llms_txt'   => '/llms.txt',
             'llms_full'  => '/llms-full.txt',
             'agents_md'  => '/agents.md',
-            'pulse_md'   => '/feed/ai-pulse.md (' . __('выкл. по умолчанию', 'dr-slon-toolkit') . ')',
-            'html_links' => __('Ссылки describedby в HTML', 'dr-slon-toolkit'),
-            'robots'     => __('Указатели в robots.txt', 'dr-slon-toolkit'),
+            'pulse_md'   => '/feed/ai-pulse.md (' . __('off by default', 'dr-slon-toolkit') . ')',
+            'html_links' => __('describedby links in HTML', 'dr-slon-toolkit'),
+            'robots'     => __('Hints in robots.txt', 'dr-slon-toolkit'),
         ];
     }
 
@@ -250,11 +250,11 @@ final class AiAgentsPage
     private function textareas(): array
     {
         return [
-            'site_blurb'    => __('Кто / что', 'dr-slon-toolkit'),
-            'contacts'      => __('Контакты', 'dr-slon-toolkit'),
-            'facts'         => __('Факты', 'dr-slon-toolkit'),
-            'ai_policy'     => __('Политика для агентов', 'dr-slon-toolkit'),
-            'do_not_invent' => __('Не выдумывать', 'dr-slon-toolkit'),
+            'site_blurb'    => __('Who / what', 'dr-slon-toolkit'),
+            'contacts'      => __('Contacts', 'dr-slon-toolkit'),
+            'facts'         => __('Facts', 'dr-slon-toolkit'),
+            'ai_policy'     => __('Policy for agents', 'dr-slon-toolkit'),
+            'do_not_invent' => __('Do not invent', 'dr-slon-toolkit'),
         ];
     }
 }

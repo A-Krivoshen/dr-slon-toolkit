@@ -165,14 +165,14 @@ final class IndexNowModule implements ModuleInterface
         if (Settings::module_enabled('maintenance')) {
             return [
                 'success' => false,
-                'message' => __('IndexNow не отправляет адреса, пока включена реконструкция.', 'dr-slon-toolkit'),
+                'message' => __('IndexNow does not submit URLs while maintenance mode is on.', 'dr-slon-toolkit'),
             ];
         }
 
         $url = $this->normalize_site_url($url);
 
         if ($url === '') {
-            return ['success' => false, 'message' => __('Укажите корректный URL текущего сайта.', 'dr-slon-toolkit')];
+            return ['success' => false, 'message' => __('Enter a valid URL of the current site.', 'dr-slon-toolkit')];
         }
 
         $result = $this->send_url($url, 'manual');
@@ -256,7 +256,7 @@ final class IndexNowModule implements ModuleInterface
             $this->update_queue_status(
                 [
                     'last_failure' => time(),
-                    'last_error'   => __('Очередь IndexNow временно занята. Повторите сохранение записи.', 'dr-slon-toolkit'),
+                    'last_error'   => __('The IndexNow queue is temporarily busy. Save the entry again.', 'dr-slon-toolkit'),
                 ],
                 0,
                 1
@@ -274,7 +274,7 @@ final class IndexNowModule implements ModuleInterface
                         [
                             'queued'       => count($queue),
                             'last_failure' => time(),
-                            'last_error'   => __('Очередь IndexNow заполнена. URL не был добавлен.', 'dr-slon-toolkit'),
+                            'last_error'   => __('The IndexNow queue is full. The URL was not added.', 'dr-slon-toolkit'),
                         ],
                         0,
                         1
@@ -339,7 +339,7 @@ final class IndexNowModule implements ModuleInterface
                 $updates[$queue_id] = null;
                 ++$processed;
                 ++$failed;
-                $last_error = __('Поврежденная запись удалена из очереди IndexNow.', 'dr-slon-toolkit');
+                $last_error = __('A damaged entry was removed from the IndexNow queue.', 'dr-slon-toolkit');
                 continue;
             }
 
@@ -357,7 +357,7 @@ final class IndexNowModule implements ModuleInterface
             if ($url === '' || $attempts >= self::MAX_ATTEMPTS) {
                 $updates[$queue_id] = null;
                 ++$failed;
-                $last_error = __('Некорректная запись удалена из очереди IndexNow.', 'dr-slon-toolkit');
+                $last_error = __('An invalid entry was removed from the IndexNow queue.', 'dr-slon-toolkit');
                 $last_failed_url = $url;
                 $last_failed_reason = $reason;
                 $last_failed_attempts = $attempts;
@@ -438,7 +438,7 @@ final class IndexNowModule implements ModuleInterface
         if ($url === '') {
             return [
                 'success'   => false,
-                'message'   => __('URL IndexNow не принадлежит текущему сайту.', 'dr-slon-toolkit'),
+                'message'   => __('The IndexNow URL does not belong to the current site.', 'dr-slon-toolkit'),
                 'retryable' => false,
             ];
         }
@@ -448,7 +448,7 @@ final class IndexNowModule implements ModuleInterface
         if ($config['key'] === '') {
             return [
                 'success'   => false,
-                'message'   => __('Ключ IndexNow не задан.', 'dr-slon-toolkit'),
+                'message'   => __('The IndexNow key is not set.', 'dr-slon-toolkit'),
                 'retryable' => false,
             ];
         }
@@ -456,7 +456,7 @@ final class IndexNowModule implements ModuleInterface
         if ($this->is_duplicate_recent_submission($url, $reason)) {
             return [
                 'success'   => true,
-                'message'   => __('URL уже недавно отправлялся, повтор пропущен.', 'dr-slon-toolkit'),
+                'message'   => __('This URL was submitted recently, so the repeat was skipped.', 'dr-slon-toolkit'),
                 'retryable' => false,
             ];
         }
@@ -483,7 +483,7 @@ final class IndexNowModule implements ModuleInterface
         if (is_wp_error($response)) {
             return [
                 'success'   => false,
-                'message'   => sprintf(__('Ошибка отправки IndexNow: %s', 'dr-slon-toolkit'), $response->get_error_message()),
+                'message'   => sprintf(__('IndexNow submission error: %s', 'dr-slon-toolkit'), $response->get_error_message()),
                 'retryable' => true,
             ];
         }
@@ -493,7 +493,7 @@ final class IndexNowModule implements ModuleInterface
         if (! in_array($status_code, [200, 202], true)) {
             return [
                 'success'   => false,
-                'message'   => sprintf(__('IndexNow вернул код %d.', 'dr-slon-toolkit'), $status_code),
+                'message'   => sprintf(__('IndexNow returned status %d.', 'dr-slon-toolkit'), $status_code),
                 'retryable' => in_array($status_code, [408, 425, 429], true) || $status_code >= 500,
             ];
         }
@@ -502,7 +502,7 @@ final class IndexNowModule implements ModuleInterface
 
         return [
             'success'   => true,
-            'message'   => __('URL успешно отправлен в IndexNow.', 'dr-slon-toolkit'),
+            'message'   => __('The URL was submitted to IndexNow.', 'dr-slon-toolkit'),
             'retryable' => false,
         ];
     }
@@ -1002,7 +1002,7 @@ final class IndexNowModule implements ModuleInterface
             if (is_wp_error($unscheduled) || $unscheduled === false) {
                 $message = is_wp_error($unscheduled)
                     ? $unscheduled->get_error_message()
-                    : __('Не удалось перенести задачу IndexNow.', 'dr-slon-toolkit');
+                    : __('Could not reschedule the IndexNow task.', 'dr-slon-toolkit');
                 $this->update_queue_status(['last_error' => $message]);
                 return;
             }
@@ -1013,7 +1013,7 @@ final class IndexNowModule implements ModuleInterface
         if (is_wp_error($result) || $result === false) {
             $message = is_wp_error($result)
                 ? $result->get_error_message()
-                : __('Не удалось запланировать задачу IndexNow.', 'dr-slon-toolkit');
+                : __('Could not schedule the IndexNow task.', 'dr-slon-toolkit');
             $this->update_queue_status(['last_error' => $message]);
         }
     }

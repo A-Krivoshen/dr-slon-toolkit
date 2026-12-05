@@ -99,8 +99,9 @@ final class Settings
                 'rules' => [],
             ],
             'maintenance' => [
-                'heading' => 'Сайт на реконструкции',
-                'message' => 'Страница временно закрыта. Скоро здесь снова будет сайт.',
+                'heading'     => 'Site under reconstruction',
+                'message'     => 'This page is temporarily closed. The site will be back soon.',
+                'show_credit' => false,
             ],
         ];
     }
@@ -393,12 +394,31 @@ final class Settings
         $saved_maintenance = isset($saved_settings['maintenance']) && is_array($saved_settings['maintenance'])
             ? $saved_settings['maintenance']
             : [];
+        $maintenance_submitted = ! empty($maintenance['_submitted']);
         $heading_source = array_key_exists('heading', $maintenance)
             ? $maintenance['heading']
             : ($saved_maintenance['heading'] ?? $defaults['maintenance']['heading']);
         $message_source = array_key_exists('message', $maintenance)
             ? $maintenance['message']
             : ($saved_maintenance['message'] ?? $defaults['maintenance']['message']);
+        $heading = self::maintenance_text($heading_source, 120, (string) $defaults['maintenance']['heading'], true);
+        $message = self::maintenance_text($message_source, 400, (string) $defaults['maintenance']['message'], false);
+
+        if (\DrSlon\Toolkit\Modules\MaintenanceModule::is_stock_heading($heading)) {
+            $heading = \DrSlon\Toolkit\Modules\MaintenanceModule::DEFAULT_HEADING;
+        }
+
+        if (\DrSlon\Toolkit\Modules\MaintenanceModule::is_stock_message($message)) {
+            $message = \DrSlon\Toolkit\Modules\MaintenanceModule::DEFAULT_MESSAGE;
+        }
+
+        if (array_key_exists('show_credit', $maintenance)) {
+            $show_credit = ! empty($maintenance['show_credit']);
+        } elseif ($maintenance_submitted) {
+            $show_credit = false;
+        } else {
+            $show_credit = ! empty($saved_maintenance['show_credit']);
+        }
 
         return [
             'modules' => [
@@ -485,8 +505,9 @@ final class Settings
                 'rules' => $redirect_rules,
             ],
             'maintenance' => [
-                'heading' => self::maintenance_text($heading_source, 120, (string) $defaults['maintenance']['heading'], true),
-                'message' => self::maintenance_text($message_source, 400, (string) $defaults['maintenance']['message'], false),
+                'heading'     => $heading,
+                'message'     => $message,
+                'show_credit' => $show_credit,
             ],
         ];
     }

@@ -29,7 +29,7 @@ Install and configure the free WordPress plugin Dr.Slon Toolkit on the site the 
 
 - WordPress 6.6 or newer and PHP 8.1 or newer, on the site WP-CLI uses.
 - WP-CLI, bash, curl, PHP 8.1 or newer in the CLI, and Info-ZIP `unzip`.
-- Minimum verified plugin version: 0.15.0. `scripts/install.sh` always installs the latest stable GitHub Release asset `dr-slon-toolkit-<version>.zip`. Run the script. Do not type a version or a download URL from memory.
+- Minimum verified plugin version: 0.16.0. `scripts/install.sh` always installs the latest stable GitHub Release asset `dr-slon-toolkit-<version>.zip`. Run the script. Do not type a version or a download URL from memory. The `*-wporg.zip` asset is for the WordPress.org directory and is not the install package.
 - A clear yes from the user for that site. Ask which site when they did not name one.
 
 ## Run the scripts as shipped

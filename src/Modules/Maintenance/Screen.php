@@ -8,12 +8,12 @@ use DrSlon\Toolkit\Modules\MaintenanceModule;
 
 final class Screen
 {
-    public static function markup(string $site_name, string $heading, string $message, string $language, string $version): string
+    public static function markup(string $site_name, string $heading, string $message, string $language, string $version, bool $show_credit = false): string
     {
         $site_name = trim($site_name);
-        $heading = trim($heading) !== '' ? trim($heading) : MaintenanceModule::DEFAULT_HEADING;
-        $message = trim($message) !== '' ? trim($message) : MaintenanceModule::DEFAULT_MESSAGE;
-        $language = trim($language) !== '' ? trim($language) : 'ru-RU';
+        $heading = trim($heading) !== '' ? trim($heading) : MaintenanceModule::present_heading('');
+        $message = trim($message) !== '' ? trim($message) : MaintenanceModule::present_message('');
+        $language = trim($language) !== '' ? trim($language) : 'en';
         $title = $site_name !== '' ? $site_name . ' — ' . $heading : $heading;
 
         ob_start();
@@ -44,7 +44,9 @@ final class Screen
     </main>
     <footer class="dstk-maint__footer">
         <p><?php echo esc_html('Dr.Slon Toolkit ' . $version); ?></p>
-        <p><a href="<?php echo esc_url(MaintenanceModule::CREDIT_URL); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(MaintenanceModule::CREDIT_LABEL); ?></a></p>
+        <?php if ($show_credit) : ?>
+            <p><a href="<?php echo esc_url(MaintenanceModule::CREDIT_URL); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__('Plugin developed by IE Krivoshein', 'dr-slon-toolkit'); ?></a></p>
+        <?php endif; ?>
     </footer>
 </body>
 </html>

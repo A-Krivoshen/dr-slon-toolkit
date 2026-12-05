@@ -25,10 +25,10 @@ final class SeoFrameworkDetector
 
         echo '<div class="notice notice-info"><p>';
         $status = $this->indexability_source();
-        $message = __('Обнаружен The SEO Framework: Sitemap Dr.Slon Toolkit не дублирует карту TSF, а IndexNow и AI Agents учитывают noindex и внешний canonical.', 'dr-slon-toolkit');
+        $message = __('The SEO Framework is active: the Dr.Slon Toolkit sitemap does not duplicate the TSF sitemap, and IndexNow and AI Agents honor noindex and an external canonical.', 'dr-slon-toolkit');
 
         if ($status === 'unavailable') {
-            $message = __('The SEO Framework установлен, но API ещё не готов: IndexNow, Sitemap и AI Agents работают в fail-open режиме до загрузки TSF.', 'dr-slon-toolkit');
+            $message = __('The SEO Framework is installed, but its API is not ready yet: IndexNow, Sitemap, and AI Agents stay in fail-open mode until TSF loads.', 'dr-slon-toolkit');
         }
 
         echo esc_html($message);

@@ -6,7 +6,6 @@ namespace DrSlon\Toolkit\Core;
 
 use DrSlon\Toolkit\Admin\AiAgentsPage;
 use DrSlon\Toolkit\Admin\SettingsPage;
-use DrSlon\Toolkit\Integrations\GitHubReleaseUpdater;
 use DrSlon\Toolkit\Integrations\SeoFrameworkDetector;
 use DrSlon\Toolkit\Modules\AiAgentsModule;
 use DrSlon\Toolkit\Modules\CleanupModule;
@@ -43,8 +42,14 @@ final class Plugin
 
         (new ExistingSlugRewriter())->register();
 
-        $updater = new GitHubReleaseUpdater(DSTK_PLUGIN_FILE, DSTK_VERSION);
-        $updater->register();
+        if (! Distribution::is_wordpress_org()) {
+            $registrar = DSTK_PLUGIN_DIR . 'src/Integrations/RegisterGitHubUpdater.php';
+
+            if (is_readable($registrar)) {
+                require_once $registrar;
+                dstk_register_github_updater();
+            }
+        }
 
         if (is_admin()) {
             $settings_page = new SettingsPage();
@@ -63,8 +68,35 @@ final class Plugin
             return;
         }
 
+        if ($installed_version !== '' && version_compare($installed_version, '0.16.0', '<')) {
+            $this->keep_maintenance_credit();
+        }
+
         update_option('dstk_version', DSTK_VERSION);
         RewriteManager::schedule();
+    }
+
+    /**
+     * Sites that already showed the developer link keep it. New installs stay opt-in.
+     */
+    private function keep_maintenance_credit(): void
+    {
+        $settings = get_option(Settings::OPTION_KEY, null);
+
+        if (! is_array($settings)) {
+            $settings = [];
+        }
+
+        if (! isset($settings['maintenance']) || ! is_array($settings['maintenance'])) {
+            $settings['maintenance'] = [];
+        }
+
+        if (array_key_exists('show_credit', $settings['maintenance'])) {
+            return;
+        }
+
+        $settings['maintenance']['show_credit'] = true;
+        update_option(Settings::OPTION_KEY, $settings);
     }
 
     private function register_modules(): void
