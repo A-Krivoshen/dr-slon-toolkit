@@ -3,13 +3,12 @@
  * Plugin Name: Dr.Slon Toolkit
  * Plugin URI: https://github.com/A-Krivoshen/dr-slon-toolkit
  * Description: Modular toolkit for client WordPress sites.
- * Version: 0.16.0
+ * Version: 0.16.1
  * Author: Dr.Slon
  * Author URI: https://krivoshein.site
  * Text Domain: dr-slon-toolkit
  * Domain Path: /languages
  * Requires at least: 6.6
- * Tested up to: 7.1
  * Requires PHP: 8.1
  * Update URI: https://github.com/A-Krivoshen/dr-slon-toolkit
  * License: GPLv2 or later
@@ -22,7 +21,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-const DSTK_VERSION = '0.16.0';
+const DSTK_VERSION = '0.16.1';
 const DSTK_PLUGIN_FILE = __FILE__;
 const DSTK_PLUGIN_DIR = __DIR__ . '/';
 

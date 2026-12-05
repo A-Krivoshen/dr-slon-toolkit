@@ -483,7 +483,11 @@ final class IndexNowModule implements ModuleInterface
         if (is_wp_error($response)) {
             return [
                 'success'   => false,
-                'message'   => sprintf(__('IndexNow submission error: %s', 'dr-slon-toolkit'), $response->get_error_message()),
+                'message'   => sprintf(
+                    /* translators: %s: error message returned by the IndexNow request. */
+                    __('IndexNow submission error: %s', 'dr-slon-toolkit'),
+                    $response->get_error_message()
+                ),
                 'retryable' => true,
             ];
         }
@@ -493,7 +497,11 @@ final class IndexNowModule implements ModuleInterface
         if (! in_array($status_code, [200, 202], true)) {
             return [
                 'success'   => false,
-                'message'   => sprintf(__('IndexNow returned status %d.', 'dr-slon-toolkit'), $status_code),
+                'message'   => sprintf(
+                    /* translators: %d: HTTP status code returned by IndexNow. */
+                    __('IndexNow returned status %d.', 'dr-slon-toolkit'),
+                    $status_code
+                ),
                 'retryable' => in_array($status_code, [408, 425, 429], true) || $status_code >= 500,
             ];
         }

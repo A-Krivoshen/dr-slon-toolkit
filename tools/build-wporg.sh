@@ -53,6 +53,7 @@ file_put_contents($path, str_replace($from, $to, $text));
 rm -f \
   "$STAGE_DIR/src/Integrations/GitHubReleaseUpdater.php" \
   "$STAGE_DIR/src/Integrations/RegisterGitHubUpdater.php"
+rm -rf "$STAGE_DIR/vendor"
 
 if [[ -e "$STAGE_DIR/src/Integrations/GitHubReleaseUpdater.php" || -e "$STAGE_DIR/src/Integrations/RegisterGitHubUpdater.php" ]]; then
   echo "GitHub updater files are still in the WordPress.org package." >&2

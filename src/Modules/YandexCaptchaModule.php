@@ -55,7 +55,7 @@ final class YandexCaptchaModule implements ModuleInterface
                 'dstk-google-recaptcha',
                 add_query_arg(['hl' => $this->language()], GoogleRecaptcha::SCRIPT_URL),
                 [],
-                false,
+                DSTK_VERSION,
                 true
             );
         } else {
@@ -63,7 +63,7 @@ final class YandexCaptchaModule implements ModuleInterface
                 'dstk-yandex-smartcaptcha',
                 YandexSmartCaptcha::SCRIPT_URL,
                 [],
-                false,
+                DSTK_VERSION,
                 true
             );
         }

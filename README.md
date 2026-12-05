@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Dr.Slon Toolkit 0.16.0 — модульный плагин WordPress. На входе Яндекс SmartCaptcha или Google reCAPTCHA v2. ZIP из GitHub Releases, без Composer.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Dr.Slon Toolkit 0.16.1 — модульный плагин WordPress. На входе Яндекс SmartCaptcha или Google reCAPTCHA v2. ZIP из GitHub Releases, без Composer.">
 </p>
 
 Модульный плагин для клиентских WordPress-сайтов: скрытый вход, REST, IndexNow, sitemap, транслитерация уже существующих URL, капча на входе (Яндекс или Google). На сервере клиента Composer не нужен.
 
-**[Скачать dr-slon-toolkit-0.16.0.zip](https://github.com/A-Krivoshen/dr-slon-toolkit/releases/latest)** · не кнопку **Code → Download ZIP**
+**[Скачать dr-slon-toolkit-0.16.1.zip](https://github.com/A-Krivoshen/dr-slon-toolkit/releases/latest)** · не кнопку **Code → Download ZIP**
 
 Интерфейс следует языку WordPress: в коде строки английские, для `ru_RU` в комплекте русский перевод. В каталог WordPress.org уходит отдельный архив `dr-slon-toolkit-x.y.z-wporg.zip` без обновлятора GitHub. Сайты, которые уже стоят из GitHub Releases, обновляются по-прежнему оттуда.
 
-Новости: 0.16.0 — английский интерфейс и сборка для каталога. [0.15.0 в блоге](https://krivoshein.site/dr-slon-toolkit-0-15-0-google-recaptcha/) · [0.14.0](https://krivoshein.site/dr-slon-toolkit-0-14-0-rekonstruktsiya/) · [0.13.1](https://krivoshein.site/dr-slon-toolkit-0-13-1-belyy-spisok-ip/) · [0.13.0](https://krivoshein.site/dr-slon-toolkit-0-13-0-spisok-redirektov/)
+Новости: 0.16.1 — правки для проверки каталога. Английский интерфейс пришёл в 0.16.0. [0.15.0 в блоге](https://krivoshein.site/dr-slon-toolkit-0-15-0-google-recaptcha/) · [0.14.0](https://krivoshein.site/dr-slon-toolkit-0-14-0-rekonstruktsiya/) · [0.13.1](https://krivoshein.site/dr-slon-toolkit-0-13-1-belyy-spisok-ip/) · [0.13.0](https://krivoshein.site/dr-slon-toolkit-0-13-0-spisok-redirektov/)
 
 Карточка проекта: [Dr.Slon Toolkit](https://krivoshein.site/project/dr-slon-toolkit-modulnyy-plagin-dlya-obsluzhivaniya-klientskih-saytov/)
 

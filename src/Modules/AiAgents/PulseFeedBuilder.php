@@ -152,7 +152,7 @@ final class PulseFeedBuilder
     private function plain_text(string $value): string
     {
         $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $value = function_exists('wp_strip_all_tags') ? wp_strip_all_tags($value) : strip_tags($value);
+        $value = wp_strip_all_tags($value);
         $value = preg_replace('/[ \t]+/', ' ', $value) ?? $value;
 
         return trim($value);

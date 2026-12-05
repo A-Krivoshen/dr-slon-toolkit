@@ -243,11 +243,17 @@ function dstk_verify_release_archive(string $archive_path, string $version, stri
         ];
 
         if ($channel === 'wordpress.org') {
-            $required = array_values(array_diff($required, $updater_files));
+            $required = array_values(array_diff($required, $updater_files, ['vendor/autoload.php']));
 
             foreach ($updater_files as $updater_file) {
                 if (isset($files[$updater_file])) {
                     throw new RuntimeException('WordPress.org package must not include ' . $updater_file);
+                }
+            }
+
+            foreach (array_keys($files) as $packed_file) {
+                if ($packed_file === 'vendor' || str_starts_with($packed_file, 'vendor/')) {
+                    throw new RuntimeException('WordPress.org package must not include ' . $packed_file);
                 }
             }
         }

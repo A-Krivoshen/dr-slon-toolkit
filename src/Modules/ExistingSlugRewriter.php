@@ -214,7 +214,7 @@ final class ExistingSlugRewriter
                     'post_status'      => ['publish', 'future', 'draft', 'pending', 'private'],
                     'orderby'          => 'parent ID',
                     'order'            => 'ASC',
-                    'suppress_filters' => true,
+                    'suppress_filters' => false,
                 ]
             );
 
@@ -464,7 +464,7 @@ final class ExistingSlugRewriter
                         'numberposts'      => 80,
                         'post_type'        => $this->target_post_types(),
                         'post_status'      => 'publish',
-                        'suppress_filters' => true,
+                        'suppress_filters' => false,
                         'tax_query'        => [
                             [
                                 'taxonomy' => (string) ($item['taxonomy'] ?? ''),
@@ -502,7 +502,7 @@ final class ExistingSlugRewriter
                     'post_parent'      => (int) $item['id'],
                     'post_type'        => $this->target_post_types(),
                     'post_status'      => 'publish',
-                    'suppress_filters' => true,
+                    'suppress_filters' => false,
                 ]
             );
 

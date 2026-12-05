@@ -37,22 +37,22 @@ final class MaintenanceModule implements ModuleInterface
 
     public static function is_stock_heading(string $value): bool
     {
-        return self::is_stock_value($value, self::DEFAULT_HEADING, self::LEGACY_HEADING);
+        $value = trim($value);
+
+        return $value === ''
+            || $value === self::DEFAULT_HEADING
+            || $value === self::LEGACY_HEADING
+            || $value === __('Site under reconstruction', 'dr-slon-toolkit');
     }
 
     public static function is_stock_message(string $value): bool
     {
-        return self::is_stock_value($value, self::DEFAULT_MESSAGE, self::LEGACY_MESSAGE);
-    }
-
-    private static function is_stock_value(string $value, string $english, string $legacy): bool
-    {
         $value = trim($value);
 
         return $value === ''
-            || $value === $english
-            || $value === $legacy
-            || $value === __($english, 'dr-slon-toolkit');
+            || $value === self::DEFAULT_MESSAGE
+            || $value === self::LEGACY_MESSAGE
+            || $value === __('This page is temporarily closed. The site will be back soon.', 'dr-slon-toolkit');
     }
 
     public function register(): void

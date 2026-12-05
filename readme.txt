@@ -1,10 +1,10 @@
 === Dr.Slon Toolkit ===
-Contributors: A-Krivoshen
+Contributors: alekseyweb
 Tags: toolkit, maintenance, security, transliteration, indexnow
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.16.0
+Stable tag: 0.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,11 @@ No. The widget is on the login form only, including a hidden login URL. Password
 The link is off until you check "Show a link to the developer on the holding page". Sites updated from 0.15.0 keep the link they already showed.
 
 == Changelog ==
+
+= 0.16.1 =
+* Directory check fixes: translation comments, stock maintenance text, captcha script versions, and the one-time slug query.
+* The WordPress.org package does not include the Composer vendor directory. The plugin loads its own classes.
+* The contributor is alekseyweb. "Tested up to" is declared only in readme.txt.
 
 = 0.16.0 =
 * The admin interface source language is English. Russian is bundled and follows the WordPress language.

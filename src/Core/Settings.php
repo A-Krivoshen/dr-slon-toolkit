@@ -581,7 +581,7 @@ final class Settings
     {
         $value = function_exists('sanitize_textarea_field')
             ? sanitize_textarea_field($value)
-            : trim(strip_tags($value));
+            : trim(wp_strip_all_tags($value));
 
         if (strlen($value) > 8000) {
             $value = substr($value, 0, 8000);

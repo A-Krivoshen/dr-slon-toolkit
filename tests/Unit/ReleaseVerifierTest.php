@@ -146,6 +146,7 @@ final class ReleaseVerifierTest extends TestCase
             [
                 'src/Integrations/GitHubReleaseUpdater.php',
                 'src/Integrations/RegisterGitHubUpdater.php',
+                'vendor/autoload.php',
             ],
             'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
         );
