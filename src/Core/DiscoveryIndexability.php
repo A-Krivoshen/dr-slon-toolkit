@@ -32,6 +32,7 @@ final class DiscoveryIndexability
 
         $filter = isset($args['noindex_filter']) ? (string) $args['noindex_filter'] : 'dstk_sitemap_is_noindex';
 
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Callers pass dstk_sitemap_is_noindex or dstk_ai_is_noindex.
         if ($filter !== '' && (bool) apply_filters($filter, false, $post)) {
             return false;
         }

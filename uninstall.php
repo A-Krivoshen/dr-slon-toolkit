@@ -46,24 +46,24 @@ $dstk_cleanup_site = static function (): void {
 };
 
 if (is_multisite()) {
-    $offset = 0;
-    $network_id = function_exists('get_current_network_id') ? get_current_network_id() : 0;
+    $dstk_offset = 0;
+    $dstk_network_id = function_exists('get_current_network_id') ? get_current_network_id() : 0;
 
     do {
-        $query = [
+        $dstk_query = [
             'fields' => 'ids',
             'number' => 100,
-            'offset' => $offset,
+            'offset' => $dstk_offset,
         ];
 
-        if ($network_id > 0) {
-            $query['network_id'] = $network_id;
+        if ($dstk_network_id > 0) {
+            $dstk_query['network_id'] = $dstk_network_id;
         }
 
-        $site_ids = get_sites($query);
+        $dstk_site_ids = get_sites($dstk_query);
 
-        foreach ($site_ids as $site_id) {
-            switch_to_blog((int) $site_id);
+        foreach ($dstk_site_ids as $dstk_site_id) {
+            switch_to_blog((int) $dstk_site_id);
 
             try {
                 $dstk_cleanup_site();
@@ -72,8 +72,8 @@ if (is_multisite()) {
             }
         }
 
-        $offset += count($site_ids);
-    } while (count($site_ids) === 100);
+        $dstk_offset += count($dstk_site_ids);
+    } while (count($dstk_site_ids) === 100);
 } else {
     $dstk_cleanup_site();
 }
