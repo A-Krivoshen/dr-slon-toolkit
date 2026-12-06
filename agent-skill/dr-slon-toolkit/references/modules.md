@@ -15,7 +15,6 @@ Thirteen modules. Each switch lives in `dstk_settings.modules` and defaults to `
 | `transliteration` | Latin slugs and upload names. A button rewrites existing Cyrillic URLs and stores 301s. | Module switch, then the admin action |
 | `disable_comments` | Closes comments, pings, the REST routes, and the UI. | Module switch |
 | `cleanup` | Emoji, wp-embed, XML-RPC, extra `<head>` tags. | `cleanup.*` below |
-| `update_controls` | Auto-updates for core, plugins, themes, translations, and the emails. | `update_controls.*` below |
 | `maintenance` | Closes the public site with a reconstruction page: HTTP 503 and noindex. Administrators still see the site. | `maintenance.heading`, `maintenance.message` |
 
 ## Hide login

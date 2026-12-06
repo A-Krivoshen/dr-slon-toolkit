@@ -23,7 +23,6 @@ final class Settings
                 'rest_api_control' => false,
                 'indexnow'         => false,
                 'sitemap'          => false,
-                'update_controls'  => false,
                 'ai_agents'        => false,
                 'yandex_captcha'   => false,
                 'login_attempts'   => false,
@@ -55,13 +54,6 @@ final class Settings
                 'enabled'    => true,
                 'post_types' => ['post', 'page'],
                 'taxonomies' => ['category', 'post_tag'],
-            ],
-            'update_controls' => [
-                'core_mode'           => 'minor',
-                'plugins'             => true,
-                'themes'              => true,
-                'translations'        => true,
-                'email_notifications' => true,
             ],
             'ai_agents' => [
                 'ai_txt'           => true,
@@ -188,7 +180,6 @@ final class Settings
         $rest_api = isset($input['rest_api']) && is_array($input['rest_api']) ? $input['rest_api'] : [];
         $indexnow = isset($input['indexnow']) && is_array($input['indexnow']) ? $input['indexnow'] : [];
         $sitemap = isset($input['sitemap']) && is_array($input['sitemap']) ? $input['sitemap'] : [];
-        $update_controls = isset($input['update_controls']) && is_array($input['update_controls']) ? $input['update_controls'] : [];
         $ai_agents = isset($input['ai_agents']) && is_array($input['ai_agents']) ? $input['ai_agents'] : [];
         $yandex_captcha = isset($input['yandex_captcha']) && is_array($input['yandex_captcha']) ? $input['yandex_captcha'] : [];
         $login_attempts = isset($input['login_attempts']) && is_array($input['login_attempts']) ? $input['login_attempts'] : [];
@@ -197,7 +188,6 @@ final class Settings
         $cleanup_submitted = ! empty($cleanup['_submitted']);
         $indexnow_submitted = ! empty($indexnow['_submitted']);
         $sitemap_submitted = ! empty($sitemap['_submitted']);
-        $update_controls_submitted = ! empty($update_controls['_submitted']);
         $ai_submitted = ! empty($ai_agents['_submitted']);
         $redirects_submitted = ! empty($redirects['_submitted']);
 
@@ -314,17 +304,6 @@ final class Settings
             $sanitized_sitemap_taxonomies[] = $taxonomy;
         }
 
-        $core_mode = isset($update_controls['core_mode']) ? sanitize_key((string) $update_controls['core_mode']) : $defaults['update_controls']['core_mode'];
-
-        // Legacy "security" was only a minor-channel approximation — map to minor.
-        if ($core_mode === 'security') {
-            $core_mode = 'minor';
-        }
-
-        if (! in_array($core_mode, ['all', 'minor', 'off'], true)) {
-            $core_mode = $defaults['update_controls']['core_mode'];
-        }
-
         $selected_ai_post_types = isset($ai_agents['post_types']) && is_array($ai_agents['post_types'])
             ? $ai_agents['post_types']
             : ($ai_submitted ? [] : $defaults['ai_agents']['post_types']);
@@ -429,7 +408,6 @@ final class Settings
                 'rest_api_control' => ! empty($modules['rest_api_control']),
                 'indexnow'         => ! empty($modules['indexnow']),
                 'sitemap'          => ! empty($modules['sitemap']),
-                'update_controls'  => ! empty($modules['update_controls']),
                 'ai_agents'        => ! empty($modules['ai_agents']),
                 'yandex_captcha'   => ! empty($modules['yandex_captcha']),
                 'login_attempts'   => ! empty($modules['login_attempts']),
@@ -461,13 +439,6 @@ final class Settings
                 'enabled'    => array_key_exists('enabled', $sitemap) ? ! empty($sitemap['enabled']) : ($sitemap_submitted ? false : $defaults['sitemap']['enabled']),
                 'post_types' => array_values(array_unique($sanitized_sitemap_post_types)),
                 'taxonomies' => array_values(array_unique($sanitized_sitemap_taxonomies)),
-            ],
-            'update_controls' => [
-                'core_mode'           => $core_mode,
-                'plugins'             => array_key_exists('plugins', $update_controls) ? ! empty($update_controls['plugins']) : ($update_controls_submitted ? false : $defaults['update_controls']['plugins']),
-                'themes'              => array_key_exists('themes', $update_controls) ? ! empty($update_controls['themes']) : ($update_controls_submitted ? false : $defaults['update_controls']['themes']),
-                'translations'        => array_key_exists('translations', $update_controls) ? ! empty($update_controls['translations']) : ($update_controls_submitted ? false : $defaults['update_controls']['translations']),
-                'email_notifications' => array_key_exists('email_notifications', $update_controls) ? ! empty($update_controls['email_notifications']) : ($update_controls_submitted ? false : $defaults['update_controls']['email_notifications']),
             ],
             'ai_agents' => [
                 'ai_txt'           => array_key_exists('ai_txt', $ai_agents) ? ! empty($ai_agents['ai_txt']) : ($ai_submitted ? false : (bool) $defaults['ai_agents']['ai_txt']),

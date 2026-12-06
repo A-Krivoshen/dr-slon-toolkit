@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.16.2
+- Правки по ревью WordPress.org (письмо «Review in Progress», 06.12.2026).
+- Модуль Update Controls убран из тулкита и вынесен в отдельный плагин Dr.Slon Update Controls (`A-Krivoshen/dr-slon-update-controls`). Тулкит больше не трогает автообновления. Отдельный плагин при первой активации забирает старые настройки `update_controls`.
+- Переводы: из каталожного ZIP убраны `languages/` и заголовок `Domain Path`, в коде больше нет `load_plugin_textdomain()`. Для WordPress.org переводы идут через translate.wordpress.org. ZIP из GitHub Releases по-прежнему везёт русский перевод: его подключает файл только для GitHub-сборки (`src/Integrations/RegisterGitHubUpdater.php`), на хуке `init`.
+- В readme.txt раздел `== External services ==`: IndexNow (IndexNow.org, Bing, Яндекс), Яндекс SmartCaptcha, Google reCAPTCHA. Что уходит, когда и куда, ссылки на условия и политику конфиденциальности.
+- Скрытый вход подключает `wp-login.php` через `require_once` (исключение для core-файлов из правил каталога).
+- Сохранение ссылки разработчика при обновлении с версий до 0.16.0 переехало в GitHub-сборку. Каталожная версия ссылку сама никогда не включает.
+- Уведомления о карте сайта при TSF и о незаполненных ключах капчи показываются только на экранах Dr.Slon Toolkit.
+- `tools/verify-release.php --wporg` дополнительно отвергает `languages/`, `.po/.mo/.pot`, `Domain Path`, `load_plugin_textdomain`, фильтры `auto_update_*` и прямое подключение core-файлов.
+
 ## 0.16.1
 - Правки по Plugin Check перед отправкой в каталог: комментарии переводчика, типовой текст реконструкции, версии скриптов капчи и запрос разовой транслитерации адресов.
 - В каталожном ZIP нет каталога Composer `vendor/`. Классы поднимает встроенный загрузчик.

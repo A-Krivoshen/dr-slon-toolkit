@@ -16,7 +16,6 @@ use DrSlon\Toolkit\Modules\RedirectManagerModule;
 
 final class SettingsPage
 {
-    private const UPDATE_CONTROLS_CAPABILITY = 'update_core';
     public const PAGE_SLUG = 'dr-slon-toolkit';
     public const HELP_PAGE_SLUG = 'dr-slon-toolkit-help';
     public const AI_PAGE_SLUG = 'dr-slon-toolkit-ai';
@@ -215,21 +214,6 @@ final class SettingsPage
         );
 
         add_settings_section(
-            'dstk_update_controls_section',
-            __('Update Controls settings', 'dr-slon-toolkit'),
-            [$this, 'render_update_controls_section_description'],
-            'dr-slon-toolkit'
-        );
-
-        add_settings_field(
-            'dstk_update_controls',
-            __('Update options', 'dr-slon-toolkit'),
-            [$this, 'render_update_controls_fields'],
-            'dr-slon-toolkit',
-            'dstk_update_controls_section'
-        );
-
-        add_settings_section(
             'dstk_yandex_captcha_section',
             __('Captcha on the login form', 'dr-slon-toolkit'),
             [$this, 'render_yandex_captcha_section_description'],
@@ -300,11 +284,6 @@ final class SettingsPage
             );
         }
 
-        if (! $this->can_manage_update_controls()) {
-            $sanitized['modules']['update_controls'] = ! empty($previous['modules']['update_controls']);
-            $sanitized['update_controls'] = $previous['update_controls'];
-        }
-
         $form = isset($input['_form']) ? sanitize_key((string) $input['_form']) : 'main';
 
         if ($form === 'ai_agents') {
@@ -312,11 +291,6 @@ final class SettingsPage
             $overlay['modules']['ai_agents'] = ! empty($input['modules']['ai_agents']);
             $overlay['ai_agents'] = isset($input['ai_agents']) && is_array($input['ai_agents']) ? $input['ai_agents'] : [];
             $sanitized = Settings::merge_with_defaults($overlay, true);
-
-            if (! $this->can_manage_update_controls()) {
-                $sanitized['modules']['update_controls'] = ! empty($previous['modules']['update_controls']);
-                $sanitized['update_controls'] = $previous['update_controls'];
-            }
         }
 
         $redirect_rejected = RedirectManagerModule::rejected_count();
@@ -342,7 +316,6 @@ final class SettingsPage
     {
         $settings = Settings::all();
         $modules = $settings['modules'];
-        $can_manage_update_controls = $this->can_manage_update_controls();
         $definitions = [
             'transliteration' => [
                 'title'       => __('URL transliteration', 'dr-slon-toolkit'),
@@ -379,11 +352,6 @@ final class SettingsPage
                 'description' => __('Builds a sitemap when The SEO Framework is not doing that job.', 'dr-slon-toolkit'),
                 'icon'        => 'dashicons-networking',
             ],
-            'update_controls' => [
-                'title'       => __('Update Controls', 'dr-slon-toolkit'),
-                'description' => __('Sets the automatic update policy without undoing WordPress security decisions.', 'dr-slon-toolkit'),
-                'icon'        => 'dashicons-update',
-            ],
             'ai_agents' => [
                 'title'       => __('AI Agents', 'dr-slon-toolkit'),
                 'description' => __('Serves llms.txt, ai.txt, and instructions for AI agents without files on disk.', 'dr-slon-toolkit'),
@@ -413,9 +381,8 @@ final class SettingsPage
         ?>
         <fieldset class="dstk-module-grid">
             <?php foreach ($definitions as $slug => $definition) : ?>
-                <?php $disabled = $slug === 'update_controls' && ! $can_manage_update_controls; ?>
-                <label class="dstk-module-card<?php echo ! empty($modules[$slug]) ? ' is-active' : ''; ?><?php echo $disabled ? ' is-disabled' : ''; ?>">
-                    <input type="checkbox" name="dstk_settings[modules][<?php echo esc_attr($slug); ?>]" value="1" <?php checked(! empty($modules[$slug])); ?> <?php disabled($disabled); ?>>
+                <label class="dstk-module-card<?php echo ! empty($modules[$slug]) ? ' is-active' : ''; ?>">
+                    <input type="checkbox" name="dstk_settings[modules][<?php echo esc_attr($slug); ?>]" value="1" <?php checked(! empty($modules[$slug])); ?>>
                     <span class="dashicons <?php echo esc_attr($definition['icon']); ?>" aria-hidden="true"></span>
                     <span class="dstk-module-card__body">
                         <strong><?php echo esc_html($definition['title']); ?></strong>
@@ -424,9 +391,6 @@ final class SettingsPage
                     <span class="dstk-module-card__state"><?php echo esc_html(! empty($modules[$slug]) ? __('Enabled', 'dr-slon-toolkit') : __('Off', 'dr-slon-toolkit')); ?></span>
                 </label>
             <?php endforeach; ?>
-            <?php if (! $can_manage_update_controls) : ?>
-                <p class="description dstk-module-grid__notice"><?php echo esc_html__('Managing updates requires permission to update WordPress core.', 'dr-slon-toolkit'); ?></p>
-            <?php endif; ?>
         </fieldset>
         <?php
     }
@@ -721,74 +685,6 @@ final class SettingsPage
 
             <p class="description">
                 <?php echo esc_html__('Entries that are not published, and entries with a password, are left out. The dstk_sitemap_is_noindex filter can exclude noindex entries. Routes: /sitemap.xml, /sitemap-pt-{post_type}.xml, /sitemap-tax-{taxonomy}.xml.', 'dr-slon-toolkit'); ?>
-            </p>
-        </fieldset>
-        <?php
-    }
-
-    public function render_update_controls_section_description(): void
-    {
-        echo '<p>';
-        echo esc_html__('The module controls automatic updates through native WordPress filters. Turning updates off completely raises the security risk.', 'dr-slon-toolkit');
-        echo '</p>';
-    }
-
-    public function render_update_controls_fields(): void
-    {
-        if (! $this->can_manage_update_controls()) {
-            echo '<p class="description">';
-            echo esc_html__('Changing these options requires permission to update WordPress core.', 'dr-slon-toolkit');
-            echo '</p>';
-            return;
-        }
-
-        $settings = Settings::all();
-        $update_controls = isset($settings['update_controls']) && is_array($settings['update_controls']) ? $settings['update_controls'] : [];
-        $core_mode = isset($update_controls['core_mode']) ? (string) $update_controls['core_mode'] : 'minor';
-        $plugins = ! array_key_exists('plugins', $update_controls) || ! empty($update_controls['plugins']);
-        $themes = ! array_key_exists('themes', $update_controls) || ! empty($update_controls['themes']);
-        $translations = ! array_key_exists('translations', $update_controls) || ! empty($update_controls['translations']);
-        $email_notifications = ! array_key_exists('email_notifications', $update_controls) || ! empty($update_controls['email_notifications']);
-        ?>
-        <fieldset>
-            <input type="hidden" name="dstk_settings[update_controls][_submitted]" value="1">
-            <p>
-                <label for="dstk-core-update-mode"><strong><?php echo esc_html__('WordPress core updates', 'dr-slon-toolkit'); ?></strong></label><br>
-                <select id="dstk-core-update-mode" name="dstk_settings[update_controls][core_mode]">
-                    <option value="all" <?php selected($core_mode, 'all'); ?>><?php echo esc_html__('All automatic updates (major and minor)', 'dr-slon-toolkit'); ?></option>
-                    <option value="minor" <?php selected($core_mode, 'minor'); ?>><?php echo esc_html__('Minor only (recommended)', 'dr-slon-toolkit'); ?></option>
-                    <option value="off" <?php selected($core_mode, 'off'); ?>><?php echo esc_html__('Turn off automatic core updates completely', 'dr-slon-toolkit'); ?></option>
-                </select>
-            </p>
-
-            <p>
-                <input type="hidden" name="dstk_settings[update_controls][plugins]" value="0">
-                <label>
-                    <input type="checkbox" name="dstk_settings[update_controls][plugins]" value="1" <?php checked($plugins); ?>>
-                    <?php echo esc_html__('Enable automatic plugin updates', 'dr-slon-toolkit'); ?>
-                </label>
-                <br>
-                <input type="hidden" name="dstk_settings[update_controls][themes]" value="0">
-                <label>
-                    <input type="checkbox" name="dstk_settings[update_controls][themes]" value="1" <?php checked($themes); ?>>
-                    <?php echo esc_html__('Enable automatic theme updates', 'dr-slon-toolkit'); ?>
-                </label>
-                <br>
-                <input type="hidden" name="dstk_settings[update_controls][translations]" value="0">
-                <label>
-                    <input type="checkbox" name="dstk_settings[update_controls][translations]" value="1" <?php checked($translations); ?>>
-                    <?php echo esc_html__('Enable automatic translation updates', 'dr-slon-toolkit'); ?>
-                </label>
-                <br>
-                <input type="hidden" name="dstk_settings[update_controls][email_notifications]" value="0">
-                <label>
-                    <input type="checkbox" name="dstk_settings[update_controls][email_notifications]" value="1" <?php checked($email_notifications); ?>>
-                    <?php echo esc_html__('Email notices about automatic updates', 'dr-slon-toolkit'); ?>
-                </label>
-            </p>
-
-            <p class="description">
-                <?php echo esc_html__('Warning: turning automatic updates off completely can increase the security risk. Use that mode only if you already update by hand. Minor mode blocks major and development updates. A legacy “security” value is treated as minor.', 'dr-slon-toolkit'); ?>
             </p>
         </fieldset>
         <?php
@@ -1389,14 +1285,6 @@ final class SettingsPage
                     <p><?php echo esc_html__('A list of two fields: from and to. Row order is the priority, and you can drag it. A rule can be turned off without deleting it. Under the list you can check a saved address. It does not touch wp-admin, login, or REST.', 'dr-slon-toolkit'); ?></p>
                 </section>
 
-                <?php if (! Distribution::is_wordpress_org()) : ?>
-                    <section class="dstk-help-card">
-                        <span class="dashicons dashicons-update" aria-hidden="true"></span>
-                        <h2><?php echo esc_html__('Updates from GitHub', 'dr-slon-toolkit'); ?></h2>
-                        <p><?php echo esc_html__('WordPress checks the official GitHub Release and installs only the ready ZIP asset (dr-slon-toolkit-x.y.z.zip). Source archives from the Code button are not used. The checksum and package structure are checked before files are replaced.', 'dr-slon-toolkit'); ?></p>
-                        <p><?php echo esc_html__('Moving up from 0.8.2 takes one manual install. Later releases show up in the standard WordPress updates screen.', 'dr-slon-toolkit'); ?></p>
-                    </section>
-                <?php endif; ?>
             </main>
 
             <?php $this->info_panel->render(); ?>
@@ -1589,10 +1477,5 @@ final class SettingsPage
 
         wp_safe_redirect($redirect);
         exit;
-    }
-
-    private function can_manage_update_controls(): bool
-    {
-        return current_user_can('manage_options') && current_user_can(self::UPDATE_CONTROLS_CAPABILITY);
     }
 }

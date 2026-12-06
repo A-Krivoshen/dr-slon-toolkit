@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DrSlon\Toolkit\Modules;
 
+use DrSlon\Toolkit\Admin\PluginScreen;
 use DrSlon\Toolkit\Core\ModuleInterface;
 use DrSlon\Toolkit\Core\Settings;
 use DrSlon\Toolkit\Integrations\GoogleRecaptcha;
@@ -149,7 +150,7 @@ final class YandexCaptchaModule implements ModuleInterface
 
     public function render_incomplete_notice(): void
     {
-        if (! current_user_can('manage_options') || ! Settings::module_enabled('yandex_captcha')) {
+        if (! PluginScreen::is_current() || ! current_user_can('manage_options') || ! Settings::module_enabled('yandex_captcha')) {
             return;
         }
 

@@ -314,7 +314,10 @@ final class HideLoginModule implements ModuleInterface
         status_header(200);
         nocache_headers();
 
-        require ABSPATH . 'wp-login.php';
+        // Core exception: wp-login.php is a template, not a bootstrap file. WordPress is
+        // already loaded here (template_redirect), so this only renders the stock login
+        // screen at the custom URL; wp-login.php ends the request itself.
+        require_once ABSPATH . 'wp-login.php';
         exit;
     }
 

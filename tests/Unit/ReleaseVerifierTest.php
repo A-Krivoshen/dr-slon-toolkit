@@ -146,6 +146,8 @@ final class ReleaseVerifierTest extends TestCase
             [
                 'src/Integrations/GitHubReleaseUpdater.php',
                 'src/Integrations/RegisterGitHubUpdater.php',
+                'languages/dr-slon-toolkit-ru_RU.po',
+                'languages/dr-slon-toolkit-ru_RU.mo',
                 'vendor/autoload.php',
             ],
             'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
@@ -165,6 +167,46 @@ final class ReleaseVerifierTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('must not include');
         \dstk_verify_release_archive($with_updater, self::VERSION, 'wordpress.org');
+    }
+
+    public function test_wordpress_org_archive_rejects_bundled_translations(): void
+    {
+        $archive = $this->create_archive(
+            [
+                'dr-slon-toolkit.php' => $this->wporg_main_file(),
+            ],
+            [
+                'src/Integrations/GitHubReleaseUpdater.php',
+                'src/Integrations/RegisterGitHubUpdater.php',
+                'vendor/autoload.php',
+            ],
+            'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
+        );
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('must not include languages/');
+        \dstk_verify_release_archive($archive, self::VERSION, 'wordpress.org');
+    }
+
+    public function test_wordpress_org_archive_rejects_textdomain_loading(): void
+    {
+        $archive = $this->create_archive(
+            [
+                'dr-slon-toolkit.php' => $this->wporg_main_file() . "\nload_plugin_textdomain('dr-slon-toolkit');\n",
+            ],
+            [
+                'src/Integrations/GitHubReleaseUpdater.php',
+                'src/Integrations/RegisterGitHubUpdater.php',
+                'languages/dr-slon-toolkit-ru_RU.po',
+                'languages/dr-slon-toolkit-ru_RU.mo',
+                'vendor/autoload.php',
+            ],
+            'dr-slon-toolkit-' . self::VERSION . '-wporg.zip'
+        );
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('load_plugin_textdomain');
+        \dstk_verify_release_archive($archive, self::VERSION, 'wordpress.org');
     }
 
     public function test_oversized_build_archive_is_rejected_before_opening(): void

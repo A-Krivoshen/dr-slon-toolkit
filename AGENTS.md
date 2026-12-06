@@ -19,7 +19,6 @@ Build a production-oriented modular plugin with these planned modules:
 - REST API Control
 - IndexNow
 - Sitemap
-- Update Controls
 
 ## Technical baseline
 - WordPress 6.6+

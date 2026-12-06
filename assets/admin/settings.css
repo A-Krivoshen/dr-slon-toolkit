@@ -233,11 +233,6 @@
     background: #f4fbf8;
 }
 
-.dstk-module-card.is-disabled {
-    cursor: not-allowed;
-    opacity: 0.62;
-}
-
 .dstk-module-card > input {
     margin-top: 3px;
 }
@@ -280,10 +275,6 @@
 
 .dstk-module-card.is-active .dstk-module-card__state {
     color: var(--dstk-accent-dark);
-}
-
-.dstk-module-grid__notice {
-    grid-column: 1 / -1;
 }
 
 .dstk-save-bar {

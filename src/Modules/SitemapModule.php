@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DrSlon\Toolkit\Modules;
 
+use DrSlon\Toolkit\Admin\PluginScreen;
 use DrSlon\Toolkit\Core\CacheVersion;
 use DrSlon\Toolkit\Core\DiscoveryIndexability;
 use DrSlon\Toolkit\Core\ModuleInterface;
@@ -109,7 +110,7 @@ final class SitemapModule implements ModuleInterface
 
     public function render_tsf_notice(): void
     {
-        if (! current_user_can('manage_options')) {
+        if (! PluginScreen::is_current() || ! current_user_can('manage_options')) {
             return;
         }
 

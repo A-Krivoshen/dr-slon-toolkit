@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Dr.Slon Toolkit 0.16.1 — модульный плагин WordPress. На входе Яндекс SmartCaptcha или Google reCAPTCHA v2. ZIP из GitHub Releases, без Composer.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Dr.Slon Toolkit 0.16.2 — модульный плагин WordPress. На входе Яндекс SmartCaptcha или Google reCAPTCHA v2. ZIP из GitHub Releases, без Composer.">
 </p>
 
 Модульный плагин для клиентских WordPress-сайтов: скрытый вход, REST, IndexNow, sitemap, транслитерация уже существующих URL, капча на входе (Яндекс или Google). На сервере клиента Composer не нужен.
 
-**[Скачать dr-slon-toolkit-0.16.1.zip](https://github.com/A-Krivoshen/dr-slon-toolkit/releases/latest)** · не кнопку **Code → Download ZIP**
+**[Скачать dr-slon-toolkit-0.16.2.zip](https://github.com/A-Krivoshen/dr-slon-toolkit/releases/latest)** · не кнопку **Code → Download ZIP**
 
-Интерфейс следует языку WordPress: в коде строки английские, для `ru_RU` в комплекте русский перевод. В каталог WordPress.org уходит отдельный архив `dr-slon-toolkit-x.y.z-wporg.zip` без обновлятора GitHub. Сайты, которые уже стоят из GitHub Releases, обновляются по-прежнему оттуда.
+Интерфейс следует языку WordPress: в коде строки английские, в ZIP из GitHub Releases в комплекте русский перевод для `ru_RU`. В каталог WordPress.org уходит отдельный архив `dr-slon-toolkit-x.y.z-wporg.zip` без обновлятора GitHub и без файлов перевода (их раздаёт translate.wordpress.org). Сайты, которые уже стоят из GitHub Releases, обновляются по-прежнему оттуда.
 
-Новости: 0.16.1 — правки для проверки каталога. Английский интерфейс пришёл в 0.16.0. [0.15.0 в блоге](https://krivoshein.site/dr-slon-toolkit-0-15-0-google-recaptcha/) · [0.14.0](https://krivoshein.site/dr-slon-toolkit-0-14-0-rekonstruktsiya/) · [0.13.1](https://krivoshein.site/dr-slon-toolkit-0-13-1-belyy-spisok-ip/) · [0.13.0](https://krivoshein.site/dr-slon-toolkit-0-13-0-spisok-redirektov/)
+Новости: 0.16.2 — правки по ревью каталога WordPress.org, Update Controls стал отдельным плагином [Dr.Slon Update Controls](https://github.com/A-Krivoshen/dr-slon-update-controls). 0.16.1 — правки для проверки каталога. Английский интерфейс пришёл в 0.16.0. [0.15.0 в блоге](https://krivoshein.site/dr-slon-toolkit-0-15-0-google-recaptcha/) · [0.14.0](https://krivoshein.site/dr-slon-toolkit-0-14-0-rekonstruktsiya/) · [0.13.1](https://krivoshein.site/dr-slon-toolkit-0-13-1-belyy-spisok-ip/) · [0.13.0](https://krivoshein.site/dr-slon-toolkit-0-13-0-spisok-redirektov/)
 
 Карточка проекта: [Dr.Slon Toolkit](https://krivoshein.site/project/dr-slon-toolkit-modulnyy-plagin-dlya-obsluzhivaniya-klientskih-saytov/)
 
@@ -42,7 +42,7 @@ WordPress 6.6+, PHP 8.1+.
 | **Транслитерация** | Русские slug и имена новых файлов. Уже опубликованные кириллические URL можно перевести кнопкой, со 301. |
 | **Комментарии** | Глобально закрывает комментарии, пинги, REST и UI. |
 | **Очистка** | Emoji, wp-embed, XML-RPC, лишние теги `<head>`. |
-| **Update Controls** | Автообновления ядра, плагинов, тем, переводов и писем. |
+| ~~Update Controls~~ | С 0.16.2 отдельный плагин [Dr.Slon Update Controls](https://github.com/A-Krivoshen/dr-slon-update-controls). |
 | **Реконструкция** | Заглушка для гостей: ответ 503 и noindex. Администратор видит сайт, вход и wp-admin открыты. |
 
 Страница настроек нативная. Карточки поддержки локальные, без удалённого JavaScript.

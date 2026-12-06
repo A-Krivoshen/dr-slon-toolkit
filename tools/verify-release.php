@@ -119,6 +119,10 @@ function dstk_release_assert_wporg_metadata(string $main_file, string $readme, s
         throw new RuntimeException('Plugin header, DSTK_VERSION, readme stable tag, and release version must match.');
     }
 
+    if (preg_match('/^[ \t]*\* Domain Path:/m', $main_file) === 1) {
+        throw new RuntimeException('WordPress.org package must not set Domain Path: it ships no translation files.');
+    }
+
     if (preg_match('/^[ \t]*\* Update URI:/m', $main_file) === 1) {
         throw new RuntimeException('WordPress.org package must not set Update URI.');
     }
@@ -242,8 +246,13 @@ function dstk_verify_release_archive(string $archive_path, string $version, stri
             'src/Integrations/RegisterGitHubUpdater.php',
         ];
 
+        $translation_files = [
+            'languages/dr-slon-toolkit-ru_RU.po',
+            'languages/dr-slon-toolkit-ru_RU.mo',
+        ];
+
         if ($channel === 'wordpress.org') {
-            $required = array_values(array_diff($required, $updater_files, ['vendor/autoload.php']));
+            $required = array_values(array_diff($required, $updater_files, $translation_files, ['vendor/autoload.php']));
 
             foreach ($updater_files as $updater_file) {
                 if (isset($files[$updater_file])) {
@@ -252,7 +261,12 @@ function dstk_verify_release_archive(string $archive_path, string $version, stri
             }
 
             foreach (array_keys($files) as $packed_file) {
-                if ($packed_file === 'vendor' || str_starts_with($packed_file, 'vendor/')) {
+                if (
+                    $packed_file === 'vendor'
+                    || str_starts_with($packed_file, 'vendor/')
+                    || str_starts_with($packed_file, 'languages/')
+                    || preg_match('/\.(?:po|mo|pot|l10n\.php)\z/i', $packed_file) === 1
+                ) {
                     throw new RuntimeException('WordPress.org package must not include ' . $packed_file);
                 }
             }
@@ -298,6 +312,16 @@ function dstk_verify_release_archive(string $archive_path, string $version, stri
 
                 if (str_contains($contents, 'api.github.com') || str_contains($contents, 'class GitHubReleaseUpdater')) {
                     throw new RuntimeException('WordPress.org package still contains the GitHub updater: ' . $file);
+                }
+
+                foreach (['load_plugin_textdomain', 'auto_update_core', 'auto_update_plugin', 'auto_update_theme', 'auto_update_translation', 'UpdateControlsModule'] as $forbidden) {
+                    if (str_contains($contents, $forbidden)) {
+                        throw new RuntimeException('WordPress.org package must not contain ' . $forbidden . ': ' . $file);
+                    }
+                }
+
+                if (preg_match('/\brequire\s*\(?\s*ABSPATH/', $contents) === 1 || preg_match('/(?:require|include)(?:_once)?[^;]*wp-(?:load|config|blog-header|settings)\.php/', $contents) === 1) {
+                    throw new RuntimeException('WordPress.org package must not load core bootstrap files: ' . $file);
                 }
             }
         } else {

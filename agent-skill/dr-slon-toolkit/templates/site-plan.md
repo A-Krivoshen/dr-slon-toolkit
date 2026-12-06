@@ -21,6 +21,6 @@ Enable only the checked modules. Unchecked stays off.
 - [ ] transliteration — rewrite existing URLs only if the user asked
 - [ ] disable_comments
 - [ ] cleanup
-- [ ] update_controls — core mode: minor
+- [ ] Auto-update policy: separate plugin Dr.Slon Update Controls (core mode: minor), not part of the toolkit since 0.16.2
 
 Before hide_login is enabled: emergency constant is ready to paste, and a logged-in session stays open.

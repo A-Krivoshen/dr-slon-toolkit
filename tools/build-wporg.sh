@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Build the WordPress.org submission ZIP.
-# It is the GitHub release package without Update URI and without the GitHub updater.
+# It is the GitHub release package without Update URI, without the GitHub updater,
+# and without bundled translations (WordPress.org serves them from translate.wordpress.org).
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLUGIN_SLUG="dr-slon-toolkit"
 BUILD_DIR="$ROOT_DIR/build"
-DIST_DIR="$ROOT_DIR/dist"
+DIST_DIR="${DSTK_DIST_DIR:-$ROOT_DIR/dist}"
 SOURCE_STAGE="$BUILD_DIR/$PLUGIN_SLUG"
 STAGE_DIR="$BUILD_DIR/${PLUGIN_SLUG}-wporg"
 VERIFY_SCRIPT="$ROOT_DIR/tools/verify-release.php"
@@ -41,6 +42,11 @@ if ($removed !== 1) {
     fwrite(STDERR, "Update URI header was not removed.\n");
     exit(1);
 }
+$text = preg_replace("/\r?\n \* Domain Path: \/languages/", "", $text, 1, $removed);
+if ($removed !== 1) {
+    fwrite(STDERR, "Domain Path header was not removed.\n");
+    exit(1);
+}
 $from = "define('\''DSTK_DISTRIBUTION'\'', '\''github'\'');";
 $to = "define('\''DSTK_DISTRIBUTION'\'', '\''wordpress.org'\'');";
 if (substr_count($text, $from) !== 1) {
@@ -53,7 +59,7 @@ file_put_contents($path, str_replace($from, $to, $text));
 rm -f \
   "$STAGE_DIR/src/Integrations/GitHubReleaseUpdater.php" \
   "$STAGE_DIR/src/Integrations/RegisterGitHubUpdater.php"
-rm -rf "$STAGE_DIR/vendor"
+rm -rf "$STAGE_DIR/vendor" "$STAGE_DIR/languages"
 
 if [[ -e "$STAGE_DIR/src/Integrations/GitHubReleaseUpdater.php" || -e "$STAGE_DIR/src/Integrations/RegisterGitHubUpdater.php" ]]; then
   echo "GitHub updater files are still in the WordPress.org package." >&2

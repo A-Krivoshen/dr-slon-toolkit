@@ -124,7 +124,24 @@ final class MaintenanceModuleTest extends TestCase
         self::assertStringNotContainsString(MaintenanceModule::LEGACY_HEADING, $html);
     }
 
-    public function test_upgrade_from_0_15_keeps_the_developer_link(): void
+    public function test_github_upgrade_from_0_15_keeps_the_developer_link(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_version'] = '0.15.0';
+        $GLOBALS['dstk_test_options']['dstk_settings'] = [
+            'modules' => ['maintenance' => true],
+        ];
+
+        $this->load_github_registrar();
+        \dstk_keep_github_maintenance_credit();
+
+        $method = new ReflectionMethod(Plugin::class, 'maybe_upgrade');
+        $method->invoke(new Plugin());
+
+        self::assertTrue($GLOBALS['dstk_test_options']['dstk_settings']['maintenance']['show_credit']);
+        self::assertSame(DSTK_VERSION, $GLOBALS['dstk_test_options']['dstk_version']);
+    }
+
+    public function test_core_upgrade_never_turns_on_the_developer_link(): void
     {
         $GLOBALS['dstk_test_options']['dstk_version'] = '0.15.0';
         $GLOBALS['dstk_test_options']['dstk_settings'] = [
@@ -134,8 +151,27 @@ final class MaintenanceModuleTest extends TestCase
         $method = new ReflectionMethod(Plugin::class, 'maybe_upgrade');
         $method->invoke(new Plugin());
 
-        self::assertTrue($GLOBALS['dstk_test_options']['dstk_settings']['maintenance']['show_credit']);
-        self::assertSame(DSTK_VERSION, $GLOBALS['dstk_test_options']['dstk_version']);
+        self::assertArrayNotHasKey('maintenance', $GLOBALS['dstk_test_options']['dstk_settings']);
+    }
+
+    public function test_new_github_install_keeps_the_developer_link_off(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_settings'] = [];
+        unset($GLOBALS['dstk_test_options']['dstk_version']);
+
+        $this->load_github_registrar();
+        \dstk_keep_github_maintenance_credit();
+
+        self::assertSame([], $GLOBALS['dstk_test_options']['dstk_settings']);
+    }
+
+    private function load_github_registrar(): void
+    {
+        if (! defined('ABSPATH')) {
+            define('ABSPATH', sys_get_temp_dir() . '/');
+        }
+
+        require_once dirname(__DIR__, 2) . '/src/Integrations/RegisterGitHubUpdater.php';
     }
 
     public function test_fresh_install_does_not_force_the_developer_link(): void

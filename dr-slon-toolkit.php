@@ -3,7 +3,7 @@
  * Plugin Name: Dr.Slon Toolkit
  * Plugin URI: https://github.com/A-Krivoshen/dr-slon-toolkit
  * Description: Modular toolkit for client WordPress sites.
- * Version: 0.16.1
+ * Version: 0.16.2
  * Author: Dr.Slon
  * Author URI: https://krivoshein.site
  * Text Domain: dr-slon-toolkit
@@ -21,7 +21,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-const DSTK_VERSION = '0.16.1';
+const DSTK_VERSION = '0.16.2';
 const DSTK_PLUGIN_FILE = __FILE__;
 const DSTK_PLUGIN_DIR = __DIR__ . '/';
 
@@ -85,8 +85,6 @@ register_activation_hook(DSTK_PLUGIN_FILE, [\DrSlon\Toolkit\Core\Activator::clas
 register_deactivation_hook(DSTK_PLUGIN_FILE, [\DrSlon\Toolkit\Core\Deactivator::class, 'deactivate']);
 
 add_action('plugins_loaded', static function (): void {
-    load_plugin_textdomain('dr-slon-toolkit', false, dirname(plugin_basename(DSTK_PLUGIN_FILE)) . '/languages');
-
     $plugin = new \DrSlon\Toolkit\Core\Plugin();
     $plugin->boot();
 });

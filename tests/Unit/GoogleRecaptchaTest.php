@@ -229,9 +229,12 @@ final class GoogleRecaptchaTest extends TestCase
         $GLOBALS['dstk_test_options']['dstk_settings']['yandex_captcha']['google_site_key'] = '';
         $GLOBALS['dstk_test_user_capabilities'] = ['manage_options'];
 
+        $_GET['page'] = 'dr-slon-toolkit';
+
         ob_start();
         (new YandexCaptchaModule())->render_incomplete_notice();
         $html = (string) ob_get_clean();
+        unset($_GET['page']);
 
         self::assertStringContainsString('site key and the secret key', $html);
         self::assertStringNotContainsString('client key and the server key', $html);

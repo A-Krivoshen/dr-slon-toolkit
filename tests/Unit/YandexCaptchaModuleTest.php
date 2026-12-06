@@ -374,12 +374,29 @@ final class YandexCaptchaModuleTest extends TestCase
         $GLOBALS['dstk_test_options']['dstk_settings']['yandex_captcha']['server_key'] = '';
         $GLOBALS['dstk_test_user_capabilities'] = ['manage_options'];
 
+        $_GET['page'] = 'dr-slon-toolkit';
+
         ob_start();
         (new YandexCaptchaModule())->render_incomplete_notice();
         $html = (string) ob_get_clean();
+        unset($_GET['page']);
 
         self::assertStringContainsString('notice-warning', $html);
         self::assertStringContainsString('client key and the server key', $html);
+    }
+
+    public function test_incomplete_notice_stays_off_other_admin_screens(): void
+    {
+        $GLOBALS['dstk_test_options']['dstk_settings']['yandex_captcha']['server_key'] = '';
+        $GLOBALS['dstk_test_user_capabilities'] = ['manage_options'];
+        $_GET['page'] = 'some-other-plugin';
+
+        ob_start();
+        (new YandexCaptchaModule())->render_incomplete_notice();
+        $html = (string) ob_get_clean();
+        unset($_GET['page']);
+
+        self::assertSame('', $html);
     }
 
     public function test_incomplete_notice_silent_when_runtime_enabled(): void

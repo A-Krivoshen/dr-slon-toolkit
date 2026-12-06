@@ -4,7 +4,7 @@ Tags: toolkit, maintenance, security, transliteration, indexnow
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.16.1
+Stable tag: 0.16.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Modular tools for client WordPress sites: hidden login, captcha, IndexNow, sitem
 
 Dr.Slon Toolkit is a modular plugin for everyday work on client WordPress sites. Each module is off until you turn it on.
 
-The admin interface follows the WordPress language. English is the source language. Russian ships with the plugin and is used when the site language is Russian.
+The admin interface follows the WordPress language. English is the source language. Translations come from translate.wordpress.org.
 
 Included modules:
 
@@ -24,7 +24,6 @@ Included modules:
 * REST API Control
 * IndexNow
 * XML sitemap, skipped when The SEO Framework already serves one
-* Update Controls for native WordPress auto-updates
 * URL transliteration, including a one-time conversion of existing Cyrillic slugs
 * Disable comments
 * Cleanup of emoji, embeds, XML-RPC, and selected head tags
@@ -34,15 +33,43 @@ Included modules:
 
 The SEO Framework stays in charge of its own title, description, canonical, schema, robots, and sitemap. When it is active, the toolkit sitemap does not run, and IndexNow and AI Agents honor noindex and an external canonical.
 
-= External services =
+== External services ==
 
-The plugin does not call home on its own. These modules send data only after you enable them:
+The plugin does not contact any server on its own. Each service below is used only after an administrator turns on the module and fills in its settings. No data is sent to the plugin author.
 
-* IndexNow sends the public URL you publish to the endpoint you choose: IndexNow, Bing, or Yandex.
-* Yandex SmartCaptcha loads its widget from Yandex and checks the token at smartcaptcha.cloud.yandex.ru. Yandex may receive the visitor IP.
-* Google reCAPTCHA loads a script from google.com and checks the token at google.com. Use it only on networks that can reach Google.
+= IndexNow (IndexNow.org, Microsoft Bing, Yandex) =
 
-A copy installed from a GitHub Release checks api.github.com for a new release ZIP. The package submitted to WordPress.org does not include that updater. Install only one copy of the plugin.
+The IndexNow module tells search engines that a public URL was published, updated, or removed, so they can recrawl it sooner.
+
+* What is sent: the site host name, the IndexNow key, the public URL of the key file on your site, and the public URL of the changed post or page. No visitor or user data is sent.
+* When: after a public entry of a selected post type is published, updated, unpublished, or deleted, and when an administrator submits a URL by hand on the settings screen. Noindex URLs are skipped.
+* Where: one endpoint that the administrator picks: https://api.indexnow.org/indexnow (shared with the search engines that support IndexNow), https://www.bing.com/indexnow, or https://yandex.com/indexnow.
+* IndexNow.org (sponsored by Microsoft, Yandex, and Seznam.cz): terms and privacy https://www.indexnow.org/terms, documentation https://www.indexnow.org/documentation.
+* Microsoft Bing: terms https://www.microsoft.com/en-us/servicesagreement, privacy https://www.microsoft.com/en-us/privacy/privacystatement.
+* Yandex: terms https://yandex.com/legal/webmaster_termsofuse/, privacy https://yandex.com/legal/confidential/.
+
+= Yandex SmartCaptcha (Yandex Cloud) =
+
+The Login captcha module can use Yandex SmartCaptcha to stop bots on the WordPress login form.
+
+* What is sent: when the login form opens, the visitor's browser loads https://smartcaptcha.cloud.yandex.ru/captcha.js with the site key, and Yandex receives the usual browser data (IP address, user agent, interaction with the widget). When the form is submitted, the site sends the captcha token, the secret server key, and the visitor's IP address to https://smartcaptcha.cloud.yandex.ru/validate.
+* When: only on the login form, only while the module is on and Yandex is the chosen provider.
+* Terms of use: https://yandex.com/legal/cloud_terms_smartcaptcha/
+* Data processing notice: https://yandex.com/legal/smartcaptcha_notice/
+* Privacy policy: https://yandex.com/legal/confidential/
+
+= Google reCAPTCHA v2 (Google) =
+
+The Login captcha module can use the Google reCAPTCHA v2 checkbox instead of Yandex.
+
+* What is sent: when the login form opens, the visitor's browser loads https://www.google.com/recaptcha/api.js with the site key, and Google receives the usual browser data (IP address, user agent, cookies, interaction with the widget). When the form is submitted, the site sends the captcha token, the secret server key, and the visitor's IP address to https://www.google.com/recaptcha/api/siteverify.
+* When: only on the login form, only while the module is on and Google is the chosen provider.
+* Terms of service: https://policies.google.com/terms
+* Privacy policy: https://policies.google.com/privacy
+
+= Data stored on your site =
+
+Login Attempts stores a hash of the IP address after failed logins, only to lock that address for the time you set. The data stays in your database and is removed when the plugin is uninstalled.
 
 == Installation ==
 
@@ -56,7 +83,7 @@ WordPress 6.6 or newer and PHP 8.1 or newer are required. Composer is not requir
 
 = How do I switch the admin language? =
 
-Set the site language, or the user's admin language, in WordPress. English is the default. Russian is included.
+Set the site language, or the user's admin language, in WordPress. English is the default. Other languages are delivered by translate.wordpress.org.
 
 = The SEO Framework is already installed. What happens? =
 
@@ -76,9 +103,16 @@ No. The widget is on the login form only, including a hidden login URL. Password
 
 = Why is the developer link missing from the holding page? =
 
-The link is off until you check "Show a link to the developer on the holding page". Sites updated from 0.15.0 keep the link they already showed.
+The link is off until you check "Show a link to the developer on the holding page".
 
 == Changelog ==
+
+= 0.16.2 =
+* Update Controls moved out of the toolkit into a separate plugin, Dr.Slon Update Controls. The toolkit no longer changes WordPress auto-update behavior.
+* Translations are no longer bundled. The plugin uses translate.wordpress.org and does not call load_plugin_textdomain().
+* The readme documents every external service: what is sent, when, and links to terms and privacy policies.
+* Hidden login loads the stock login screen with require_once.
+* Informational notices (sitemap and captcha setup) appear only on Dr.Slon Toolkit screens.
 
 = 0.16.1 =
 * Directory check fixes: translation comments, stock maintenance text, captcha script versions, and the one-time slug query.
@@ -160,6 +194,9 @@ The link is off until you check "Show a link to the developer on the holding pag
 * First usable release: hidden login, transliteration, disable comments, cleanup, and a The SEO Framework compatibility notice.
 
 == Upgrade Notice ==
+
+= 0.16.2 =
+Update Controls is no longer part of the toolkit. Install the separate Dr.Slon Update Controls plugin if you used it.
 
 = 0.16.0 =
 English is now the source language of the admin. Russian sites keep Russian through the bundled translation. The developer link on the holding page is opt-in for new installs.

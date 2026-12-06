@@ -27,13 +27,6 @@ final class SettingsTest extends TestCase
                 ],
                 'indexnow' => ['_submitted' => '1', 'post_types' => []],
                 'sitemap' => ['_submitted' => '1', 'enabled' => '0', 'post_types' => [], 'taxonomies' => []],
-                'update_controls' => [
-                    '_submitted'        => '1',
-                    'plugins'           => '0',
-                    'themes'            => '0',
-                    'translations'      => '0',
-                    'email_notifications' => '0',
-                ],
             ],
             true
         );
@@ -44,7 +37,8 @@ final class SettingsTest extends TestCase
         self::assertSame([], $settings['indexnow']['post_types']);
         self::assertSame([], $settings['sitemap']['post_types']);
         self::assertSame([], $settings['sitemap']['taxonomies']);
-        self::assertFalse($settings['update_controls']['plugins']);
+        self::assertArrayNotHasKey('update_controls', $settings);
+        self::assertArrayNotHasKey('update_controls', $settings['modules']);
     }
 
     public function test_page_is_viewable_but_attachment_is_not_selectable(): void

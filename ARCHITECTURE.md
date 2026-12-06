@@ -4,7 +4,7 @@
 
 - `dr-slon-toolkit.php`
   - Минимальная точка запуска плагина.
-  - Подключает `vendor/autoload.php` (релиз/dev) или встроенный PSR-4 loader для `src/`, затем переводы, хуки активации и запуск.
+  - Подключает `vendor/autoload.php` (релиз/dev) или встроенный PSR-4 loader для `src/`, затем хуки активации и запуск. Русский перевод подключает только GitHub-сборка (`RegisterGitHubUpdater.php`), в каталожной сборке его нет.
 - `src/Core`
   - Классы запуска и жизненного цикла (`Plugin`, `Activator`, `Deactivator`, `RewriteManager`, `Settings`, `ModuleInterface`).
 - `src/Admin`
@@ -57,8 +57,6 @@
   - Отдаёт пагинированный и кешируемый XML sitemap по собственным маршрутам.
   - Исключает записи не в статусе `publish` и записи с паролем; noindex-исключения доступны через фильтр `dstk_sitemap_is_noindex`.
   - Добавляет TSF-safe режим: при активном The SEO Framework runtime sitemap Dr.Slon Toolkit не обслуживается.
-- `UpdateControlsModule`
-  - Управляет автообновлениями ядра, плагинов, тем и переводов через нативные фильтры WordPress.
   - Позволяет управлять e-mail уведомлениями об автообновлениях.
   - Для режима security использует безопасное приближение через minor-канал без major/dev обновлений.
 - `YandexCaptchaModule`
@@ -86,7 +84,6 @@
   - `rest_api` — настройки доступа к REST API (режим, whitelist, capability, системные маршруты).
   - `indexnow` — настройки ключа, endpoint и поддерживаемых типов записей для отправки URL.
   - `sitemap` — флаг runtime sitemap и набор включённых типов записей/таксономий для XML-карт.
-  - `update_controls` — режим обновлений ядра и переключатели автообновлений плагинов/тем/переводов и e-mail уведомлений.
   - `ai_agents` — переключатели endpoint, гибридные текстовые поля, типы записей и лимиты.
   - `yandex_captcha` — провайдер (`yandex` или `google`), ключи Яндекса, ключи Google checkbox и язык виджета. Пустой секрет не затирает сохранённый.
   - `login_attempts` — порог, окно и длительность блокировки.

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DrSlon\Toolkit\Core;
 
 use DrSlon\Toolkit\Admin\AiAgentsPage;
+use DrSlon\Toolkit\Admin\PluginScreen;
 use DrSlon\Toolkit\Admin\SettingsPage;
 use DrSlon\Toolkit\Integrations\SeoFrameworkDetector;
 use DrSlon\Toolkit\Modules\AiAgentsModule;
@@ -19,7 +20,6 @@ use DrSlon\Toolkit\Modules\RedirectManagerModule;
 use DrSlon\Toolkit\Modules\RestApiControlModule;
 use DrSlon\Toolkit\Modules\SitemapModule;
 use DrSlon\Toolkit\Modules\TransliterationModule;
-use DrSlon\Toolkit\Modules\UpdateControlsModule;
 use DrSlon\Toolkit\Modules\YandexCaptchaModule;
 
 final class Plugin
@@ -35,21 +35,24 @@ final class Plugin
         $this->booted = true;
 
         Activator::register_hooks();
-        $this->maybe_upgrade();
-
-        $rewrite_manager = new RewriteManager();
-        $rewrite_manager->register();
-
-        (new ExistingSlugRewriter())->register();
 
         if (! Distribution::is_wordpress_org()) {
             $registrar = DSTK_PLUGIN_DIR . 'src/Integrations/RegisterGitHubUpdater.php';
 
             if (is_readable($registrar)) {
                 require_once $registrar;
+                dstk_keep_github_maintenance_credit();
+                dstk_register_github_translations();
                 dstk_register_github_updater();
             }
         }
+
+        $this->maybe_upgrade();
+
+        $rewrite_manager = new RewriteManager();
+        $rewrite_manager->register();
+
+        (new ExistingSlugRewriter())->register();
 
         if (is_admin()) {
             $settings_page = new SettingsPage();
@@ -68,36 +71,10 @@ final class Plugin
             return;
         }
 
-        if ($installed_version !== '' && version_compare($installed_version, '0.16.0', '<')) {
-            $this->keep_maintenance_credit();
-        }
-
         update_option('dstk_version', DSTK_VERSION);
         RewriteManager::schedule();
     }
 
-    /**
-     * Sites that already showed the developer link keep it. New installs stay opt-in.
-     */
-    private function keep_maintenance_credit(): void
-    {
-        $settings = get_option(Settings::OPTION_KEY, null);
-
-        if (! is_array($settings)) {
-            $settings = [];
-        }
-
-        if (! isset($settings['maintenance']) || ! is_array($settings['maintenance'])) {
-            $settings['maintenance'] = [];
-        }
-
-        if (array_key_exists('show_credit', $settings['maintenance'])) {
-            return;
-        }
-
-        $settings['maintenance']['show_credit'] = true;
-        update_option(Settings::OPTION_KEY, $settings);
-    }
 
     private function register_modules(): void
     {
@@ -110,7 +87,6 @@ final class Plugin
             'rest_api_control' => new RestApiControlModule(),
             'indexnow'         => new IndexNowModule(),
             'sitemap'          => new SitemapModule(),
-            'update_controls'  => new UpdateControlsModule(),
             'ai_agents'        => new AiAgentsModule(),
             'yandex_captcha'   => new YandexCaptchaModule(),
             'login_attempts'   => new LoginAttemptsModule(),
@@ -130,11 +106,7 @@ final class Plugin
 
             if ($detector->is_active()) {
                 add_action('admin_notices', static function () use ($detector): void {
-                    $page = isset($_GET['page']) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen check, not a form submit.
-                        ? sanitize_key((string) wp_unslash($_GET['page'])) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                        : '';
-
-                    if (! str_starts_with($page, 'dr-slon-toolkit')) {
+                    if (! PluginScreen::is_current()) {
                         return;
                     }
 
